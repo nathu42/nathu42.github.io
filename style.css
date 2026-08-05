@@ -256,7 +256,10 @@ footer { padding: 26px 0; }
   .wrap { padding: 0 18px; }
   .nav { height: 54px; }
   .nav-name span { display: none; }
+  .nav-links { min-width: 0; }
+  .nav-links li:nth-child(4) { display: none; }
   .nav-links a { padding: 6px 9px; font-size: .78rem; }
+  .lang-btn { margin-left: 2px; }
   .hero { padding: 56px 0 44px; }
   .hero h1 { font-size: clamp(1.9rem, 8.4vw, 2.4rem); }
   .avatar { width: 112px; height: 112px; margin-bottom: 22px; }
