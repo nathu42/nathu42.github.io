@@ -1,143 +1,248 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VFX &amp; Motion Design — Nathaniel Hu</title>
-<meta name="description" content="VFX and motion graphics by Nathaniel Hu: After Effects compositing, Houdini simulation, motion design.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23141414'/><text x='50' y='68' font-size='58' font-family='Helvetica' font-weight='bold' fill='white' text-anchor='middle'>N</text></svg>">
-<link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>特效與動態設計 VFX &amp; Motion — Nathaniel Hu 胡皓承</title>
+<meta name="description" content="胡皓承 Nathaniel Hu 的特效與動態設計作品：After Effects 合成、Houdini 流體模擬、Blender 3D 與 Motion Graphics。">
+<meta name="theme-color" content="#0b0a08">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathaniel Hu 胡皓承">
+<meta property="og:title" content="特效與動態設計 — Nathaniel Hu 胡皓承">
+<meta property="og:description" content="After Effects 合成、Houdini 流體模擬、Blender 3D 與 Motion Graphics。">
+<meta property="og:image" content="posters/ironman-final.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="posters/ironman-final.jpg">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff8a1f'/><text x='50' y='71' font-size='62' font-family='Helvetica' font-weight='bold' fill='%23fff' text-anchor='middle'>N</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Space+Grotesk:wght@400;500&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="nav-name" href="index.html">Nathaniel<span>Hu</span></a>
-    <ul class="nav-links">
-      <li><a href="video.html">Editing</a></li>
-      <li><a href="motion.html" class="on">VFX &amp; Motion</a></li>
-      <li><a href="dev.html">Development</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="../motion.html" class="lang-btn" lang="zh-TW">中</a></li>
-    </ul>
+<div class="crt" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="prog" aria-hidden="true"></div>
+
+<nav class="nav-bar">
+  <a class="brand" href="index.html" data-magnetic=".2">Nathaniel<em>胡皓承</em></a>
+  <ul class="nav-links">
+    <li><a href="video.html">影像 Film</a></li>
+    <li><a class="on" href="motion.html">特效動態 Motion</a></li>
+    <li><a href="art.html">插畫 Art</a></li>
+    <li><a href="dev.html">開發 Dev</a></li>
+    <li><a href="index.html">關於</a></li>
+    <li><a href="en/motion.html" class="lang-btn">EN</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navpanel"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-panel" id="navpanel">
+  <ul>
+    <li><a href="video.html">影像 Film</a></li>
+    <li><a href="motion.html">特效動態 Motion</a></li>
+    <li><a href="art.html">插畫 Art</a></li>
+    <li><a href="dev.html">開發 Dev</a></li>
+    <li><a href="index.html">關於 About</a></li>
+    <li><a href="mailto:nathanielcoop3.14159@gmail.com">聯絡 Contact</a></li>
+  </ul>
+  <div class="nav-panel-foot">
+    <span>BASED IN TAIPEI</span>
+    <a href="en/motion.html">ENGLISH ↗</a>
+    <a href="https://www.instagram.com/neil_e_mc2" target="_blank" rel="noopener">INSTAGRAM ↗</a>
   </div>
-</header>
-
-<div class="wrap">
-  <div class="page-hd">
-    <div class="kicker">02 / VFX &amp; Motion</div>
-    <h1>VFX &amp; Motion Design</h1>
-    <p>After Effects compositing, Houdini fluid simulation, Blender 3D and motion graphics. Videos autoplay as you scroll.</p>
-  </div>
-
-  <!-- MOTION GRAPHICS -->
-  <div class="sec-hd rv"><h2>Motion Graphics</h2><span class="en">Motion Design</span><span class="rule"></span></div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">01</span><h3>Alfred App Promo Animations</h3><span class="tools">AE · Motion Design</span></div>
-    <div class="grid cols-2">
-      <div class="card vidcard"><div class="media"><video data-src="../media/alfred-features.mp4" poster="../posters/alfred-features.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Features Scene</span><span class="m">Promo</span></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/alfred-notify.mp4" poster="../posters/alfred-notify.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Notification Scene</span><span class="m">Promo</span></div></div>
-    </div>
-  </div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">02</span><h3>Logo Animation</h3><span class="tools">AE</span></div>
-    <div class="grid cols-3">
-      <div class="card"><div class="media" style="aspect-ratio:1/1;"><video data-src="../media/alfred-logo.mp4" poster="../posters/alfred-logo.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Alfred Logo Animation</span><span class="m">Logo</span></div></div>
-      <div class="card vidcard" style="grid-column:span 2;"><div class="media"><video data-src="../media/logo-replace.mp4" poster="../posters/logo-replace.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Logo Replace — Signboard Compositing</span><span class="m">VFX Tracking</span></div></div>
-    </div>
-  </div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">03</span><h3>Motion Pieces</h3><span class="tools">AE · Motion Graphics</span></div>
-    <div class="grid cols-2">
-      <div class="card vidcard"><div class="media"><video data-src="../media/breaking-bad.mp4" poster="../posters/breaking-bad.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Breaking Bad Intro Remake</span><span class="m">Title</span></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/neon.mp4" poster="../posters/neon.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Neon Sign Animation</span><span class="m">MG</span></div></div>
-    </div>
-  </div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">04</span><h3>Animated MV — Cemetery</h3><span class="tools">AE</span></div>
-    <div class="grid cols-3">
-      <div class="card vidcard"><div class="media"><video data-src="../media/cemetery-01.mp4" poster="../posters/cemetery-01.jpg" muted loop playsinline preload="none"></video></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/cemetery-02.mp4" poster="../posters/cemetery-02.jpg" muted loop playsinline preload="none"></video></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/cemetery-03.mp4" poster="../posters/cemetery-03.jpg" muted loop playsinline preload="none"></video></div></div>
-    </div>
-  </div>
-
-  <!-- VFX -->
-  <div class="sec-hd rv"><h2>VFX Compositing</h2><span class="en">Compositing</span><span class="rule"></span></div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">05</span><h3>Iron Man Suit Up</h3><span class="tools">Blender · AE</span></div>
-    <div class="grid cols-2">
-      <div class="card vidcard"><div class="media"><video data-src="../media/ironman-breakdown.mp4" poster="../posters/ironman-breakdown.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Breakdown</span><span class="m">Breakdown</span></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/ironman-final.mp4" poster="../posters/ironman-final.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Final</span><span class="m">Final ✦</span></div></div>
-    </div>
-  </div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">06</span><h3>Deku vs. Thor</h3><span class="tools">AE</span></div>
-    <div class="grid cols-3">
-      <div class="card vidcard"><div class="media"><video data-src="../media/ofa-activate.mp4" poster="../posters/ofa-activate.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">One For All Activation</span></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/mjolnir.mp4" poster="../posters/mjolnir.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Epic Mjölnir</span></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/dodge.mp4" poster="../posters/dodge.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Epic Cartwheel</span></div></div>
-    </div>
-  </div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">07</span><h3>Explosion Compositing</h3><span class="tools">AE</span></div>
-    <div class="grid">
-      <div class="card vidcard"><div class="media"><video data-src="../media/explosion.mp4" poster="../posters/explosion.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><span class="t">Live-action Explosion</span><span class="m">VFX</span></div></div>
-    </div>
-  </div>
-
-  <!-- SIMULATION -->
-  <div class="sec-hd rv"><h2>3D &amp; Simulation</h2><span class="en">Simulation</span><span class="rule"></span></div>
-
-  <div class="vgroup rv">
-    <div class="vgroup-hd"><span class="n">08</span><h3>Water Pump — Houdini Fluid Sim</h3><span class="tools">Houdini · AE</span></div>
-    <div class="grid cols-2">
-      <div class="card vidcard"><div class="media"><video data-src="../media/water-01.mp4" poster="../posters/water-01.jpg" muted loop playsinline preload="none"></video></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/water-02.mp4" poster="../posters/water-02.jpg" muted loop playsinline preload="none"></video></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/water-03.mp4" poster="../posters/water-03.jpg" muted loop playsinline preload="none"></video></div></div>
-      <div class="card vidcard"><div class="media"><video data-src="../media/water-final.mp4" poster="../posters/water-final.jpg" muted loop playsinline preload="none"></video></div></div>
-    </div>
-  </div>
-
-  <!-- ILLUSTRATION -->
-  <div class="sec-hd rv"><h2>Illustration</h2><span class="en">Drawings</span><span class="rule"></span></div>
-  <div class="grid cols-3" style="margin-bottom:72px;">
-    <div class="card rv"><div class="media" style="aspect-ratio:3/4;"><img src="../img/billie.jpg" alt="Billie" loading="lazy"></div><div class="cap"><span class="t">Billie</span></div></div>
-    <div class="card rv"><div class="media" style="aspect-ratio:3/4;"><img src="../img/patrick.jpg" alt="Patrick" loading="lazy"></div><div class="cap"><span class="t">Patrick</span></div></div>
-    <div class="card rv"><div class="media" style="aspect-ratio:3/4;"><img src="../img/dino.jpg" alt="Ms. Dinosaur Bones" loading="lazy"></div><div class="cap"><span class="t">Ms. Dinosaur Bones</span></div></div>
-    <div class="card rv"><div class="media" style="aspect-ratio:3/4;"><img src="../img/superman.jpg" alt="Superman" loading="lazy"></div><div class="cap"><span class="t">Superman</span></div></div>
-    <div class="card rv"><div class="media" style="aspect-ratio:3/4;"><img src="../img/batman.jpg" alt="Batman" loading="lazy"></div><div class="cap"><span class="t">Batman</span></div></div>
-    <div class="card rv"><div class="media" style="aspect-ratio:3/4;"><img src="../img/flame-goddess.jpg" alt="Goddess of Flame" loading="lazy"></div><div class="cap"><span class="t">Goddess of Flame</span></div></div>
-  </div>
-
 </div>
 
-<section class="contact">
-  <div class="wrap contact-inner">
-    <div class="kicker">Contact</div>
-    <h2>Want your frames to move?</h2>
-    <p class="lead">VFX compositing, motion graphics and promo animation — let's talk.</p>
-    <div class="ct-list">
+<main id="main">
+  <div class="wrap page-hd">
+    <div class="kicker accent rv">02 / VFX &amp; Motion</div>
+    <h1 class="page-ttl rv-words">特效與動態</h1>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ══════ 片頭 ══════ -->
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">01</span><h3>與 Peeta 葛格合作的片頭</h3><span class="tools">Concept · Motion · VFX · Edit</span></div>
+      <div class="card wide-fit">
+        <div class="card-media rv-wipe" style="aspect-ratio:16/9" data-cursor="Play"
+             data-play="media/peeta-intro.mp4" data-wide="1"
+             data-title="Peeta 葛格 — 片頭" data-meta="Concept · Motion Design · VFX · Editing">
+          <video data-src="media/peeta-intro.mp4" data-mobile-src="media/mobile/peeta-intro.mp4" data-cloud-src="https://res.cloudinary.com/rfotw58q/video/upload/w_960,q_auto:good/v1788255455/text_glass_yellow.mp4" data-cloud-mobile-src="https://res.cloudinary.com/rfotw58q/video/upload/w_480,q_auto:low/v1788255455/text_glass_yellow.mp4" data-eager poster="posters/peeta-intro.jpg" muted loop playsinline preload="none" aria-label="Peeta 片頭預覽"></video>
+        </div>
+        <div class="card-cap"><span class="t">運動頻道片頭 — 玻璃質感字體</span><span class="m">Title Sequence</span></div>
+        <div class="card-sub">運動頻道開場。玻璃質感字體與速度感。</div>
+      </div>
+    </section>
+
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">02</span><h3>師大健美社 — 貼文動態封面</h3><span class="tools">AE · Motion Design</span></div>
+      <div class="grid g4">
+      <div class="card">
+        <div class="card-media" style="aspect-ratio:3/4"><video data-src="media/gym-01.mp4" data-mobile-src="media/mobile/gym-01.mp4" data-cloud-src="https://res.cloudinary.com/rfotw58q/video/upload/w_960,q_auto:good/v1789962184/Comp_1_1.mp4" data-cloud-mobile-src="https://res.cloudinary.com/rfotw58q/video/upload/w_480,q_auto:low/v1789962184/Comp_1_1.mp4" poster="posters/gym-01.jpg" muted loop playsinline preload="none" aria-label="師大健美社 動態封面"></video></div>
+        <div class="card-cap"><span class="t">師大健美社</span><span class="m">2026.09</span></div>
+        <div class="card-sub">CTBBF 協會秘書處</div>
+      </div>
+      <div class="card">
+        <div class="card-media" style="aspect-ratio:3/4"><video data-src="media/gym-02.mp4" data-mobile-src="media/mobile/gym-02.mp4" data-cloud-src="https://res.cloudinary.com/rfotw58q/video/upload/w_960,q_auto:good/v1789962196/Comp_2.mp4" data-cloud-mobile-src="https://res.cloudinary.com/rfotw58q/video/upload/w_480,q_auto:low/v1789962196/Comp_2.mp4" poster="posters/gym-02.jpg" muted loop playsinline preload="none" aria-label="臺大 × 師大 聯合迎新 動態封面"></video></div>
+        <div class="card-cap"><span class="t">臺大 × 師大 聯合迎新</span><span class="m">2026.09</span></div>
+        <div class="card-sub">兩校健美社合辦</div>
+      </div>
+      <div class="card">
+        <div class="card-media" style="aspect-ratio:3/4"><video data-src="media/gym-03.mp4" data-mobile-src="media/mobile/gym-03.mp4" data-cloud-src="https://res.cloudinary.com/rfotw58q/video/upload/w_960,q_auto:good/v1789962214/C1757D42-0ABE-4F4A-9B74-0451E825B910.mp4" data-cloud-mobile-src="https://res.cloudinary.com/rfotw58q/video/upload/w_480,q_auto:low/v1789962214/C1757D42-0ABE-4F4A-9B74-0451E825B910.mp4" poster="posters/gym-03.jpg" muted loop playsinline preload="none" aria-label="9/22 社課 動態封面"></video></div>
+        <div class="card-cap"><span class="t">9/22 社課</span><span class="m">2026.09</span></div>
+        <div class="card-sub">上肢訓練講解＆實作</div>
+      </div>
+      <div class="card">
+        <div class="card-media" style="aspect-ratio:3/4"><video data-src="media/gym-04.mp4" data-mobile-src="media/mobile/gym-04.mp4" poster="posters/gym-04.jpg" muted loop playsinline preload="none" aria-label="10/22 講座 動態封面"></video></div>
+        <div class="card-cap"><span class="t">10/22 講座</span><span class="m">2026.10</span></div>
+        <div class="card-sub">備賽與增肌講座</div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ══════ Alfred 宣傳動畫 ══════ -->
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">03</span><h3>Alfred App 宣傳動畫</h3><span class="tools">AE · Motion Design</span></div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/alfred-features.mp4" data-cloud-src="https://res.cloudinary.com/rfotw58q/video/upload/w_1920,q_auto:good/v1795181759/scene_2_features.mp4" data-cloud-mobile-src="https://res.cloudinary.com/rfotw58q/video/upload/w_960,q_auto:low/v1795181759/scene_2_features.mp4" poster="posters/alfred-features.jpg" muted loop playsinline preload="none" aria-label="Alfred 功能展示動畫"></video></div>
+          <div class="card-cap"><span class="t">功能展示 Features Scene</span><span class="m">Promo</span></div>
+        </div>
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/alfred-notify.mp4" data-cloud-src="https://res.cloudinary.com/rfotw58q/video/upload/w_1920,q_auto:good/v1795181785/notifications_EN_16-9.mp4" data-cloud-mobile-src="https://res.cloudinary.com/rfotw58q/video/upload/w_960,q_auto:low/v1795181785/notifications_EN_16-9.mp4" poster="posters/alfred-notify.jpg" muted loop playsinline preload="none" aria-label="Alfred 通知情境動畫"></video></div>
+          <div class="card-cap"><span class="t">通知情境動畫 Notification</span><span class="m">Promo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ Logo 動畫 ══════ -->
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">04</span><h3>Logo Animation</h3><span class="tools">After Effects</span></div>
+      <div class="grid g3">
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:1/1"><video data-src="media/alfred-logo.mp4" poster="posters/alfred-logo.jpg" muted loop playsinline preload="none" aria-label="Alfred Logo 動畫"></video></div>
+          <div class="card-cap"><span class="t">Alfred Logo 動畫</span><span class="m">Logo</span></div>
+        </div>
+        <div class="card" style="grid-column:span 2">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/logo-replace.mp4" poster="posters/logo-replace.jpg" muted loop playsinline preload="none" aria-label="招牌替換合成"></video></div>
+          <div class="card-cap"><span class="t">Logo Replace — 招牌替換合成</span><span class="m">VFX Tracking</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ 動態設計小品 ══════ -->
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">05</span><h3>動態設計小品</h3><span class="tools">AE · Motion Graphics</span></div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/breaking-bad.mp4" poster="posters/breaking-bad.jpg" muted loop playsinline preload="none" aria-label="Breaking Bad 片頭重製"></video></div>
+          <div class="card-cap"><span class="t">Breaking Bad Intro Remake</span><span class="m">Title</span></div>
+        </div>
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/neon.mp4" poster="posters/neon.jpg" muted loop playsinline preload="none" aria-label="霓虹招牌動畫"></video></div>
+          <div class="card-cap"><span class="t">Neon Sign Animation</span><span class="m">Motion Graphics</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ 動畫 MV ══════ -->
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">06</span><h3>動畫 MV — Cemetery</h3><span class="tools">After Effects</span></div>
+      <div class="grid g3">
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/cemetery-01.mp4" poster="posters/cemetery-01.jpg" muted loop playsinline preload="none" aria-label="Cemetery MV 片段一"></video></div></div>
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/cemetery-02.mp4" poster="posters/cemetery-02.jpg" muted loop playsinline preload="none" aria-label="Cemetery MV 片段二"></video></div></div>
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/cemetery-03.mp4" poster="posters/cemetery-03.jpg" muted loop playsinline preload="none" aria-label="Cemetery MV 片段三"></video></div></div>
+      </div>
+    </section>
+
+    <div class="rule rv" style="margin:clamp(30px,5vw,60px) 0"></div>
+
+    <!-- ══════ VFX 合成 ══════ -->
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">07</span><h3>Iron Man Suit Up</h3><span class="tools">Blender · AE</span></div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-media rv-wipe" style="aspect-ratio:16/9"><video data-src="media/ironman-final.mp4" poster="posters/ironman-final.jpg" muted loop playsinline preload="none" aria-label="Iron Man 合成完成版"></video></div>
+          <div class="card-cap"><span class="t">Final 完成版</span><span class="m">Final ✦</span></div>
+        </div>
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/ironman-breakdown.mp4" poster="posters/ironman-breakdown.jpg" muted loop playsinline preload="none" aria-label="Iron Man 製作拆解"></video></div>
+          <div class="card-cap"><span class="t">Breakdown 製作拆解</span><span class="m">Breakdown</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">08</span><h3>Deku vs. Thor</h3><span class="tools">After Effects</span></div>
+      <div class="grid g3">
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/ofa-activate.mp4" poster="posters/ofa-activate.jpg" muted loop playsinline preload="none" aria-label="One For All 發動特效"></video></div>
+          <div class="card-cap"><span class="t">One For All Activation</span></div>
+        </div>
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/mjolnir.mp4" poster="posters/mjolnir.jpg" muted loop playsinline preload="none" aria-label="雷神之鎚特效"></video></div>
+          <div class="card-cap"><span class="t">Epic Mjölnir</span></div>
+        </div>
+        <div class="card">
+          <div class="card-media" style="aspect-ratio:16/9"><video data-src="media/dodge.mp4" poster="posters/dodge.jpg" muted loop playsinline preload="none" aria-label="閃避特效"></video></div>
+          <div class="card-cap"><span class="t">Epic Cartwheel</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grp rv">
+      <div class="grp-hd"><span class="n">09</span><h3>爆炸特效合成</h3><span class="tools">After Effects</span></div>
+      <div class="card wide-fit">
+        <div class="card-media rv-wipe" style="aspect-ratio:16/9"><video data-src="media/explosion.mp4" poster="posters/explosion.jpg" muted loop playsinline preload="none" aria-label="實拍爆炸合成"></video></div>
+        <div class="card-cap"><span class="t">Live-action Explosion</span><span class="m">VFX Compositing</span></div>
+      </div>
+    </section>
+
+    <div class="rule rv" style="margin:clamp(30px,5vw,60px) 0"></div>
+
+    <!-- ══════ 3D / 模擬 ══════ -->
+    <section class="grp rv" style="margin-bottom:clamp(50px,8vw,100px)">
+      <div class="grp-hd"><span class="n">10</span><h3>打水機 — Houdini 流體模擬</h3><span class="tools">Houdini · AE</span></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/water-01.mp4" poster="posters/water-01.jpg" muted loop playsinline preload="none" aria-label="流體模擬階段一"></video></div></div>
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/water-02.mp4" poster="posters/water-02.jpg" muted loop playsinline preload="none" aria-label="流體模擬階段二"></video></div></div>
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/water-03.mp4" poster="posters/water-03.jpg" muted loop playsinline preload="none" aria-label="流體模擬階段三"></video></div></div>
+        <div class="card"><div class="card-media" style="aspect-ratio:16/9"><video data-src="media/water-final.mp4" poster="posters/water-final.jpg" muted loop playsinline preload="none" aria-label="流體模擬完成版"></video></div>
+          <div class="card-cap"><span class="t">Final 完成版</span><span class="m">Final ✦</span></div>
+        </div>
+      </div>
+    </section>
+
+    <p style="padding-bottom:clamp(60px,10vw,140px)">
+      <a class="next" href="art.html">插畫 →</a>
+    </p>
+  </div>
+</main>
+
+<section class="sec contact">
+  <div class="wrap">
+    <div class="kicker accent rv">Contact</div>
+    <div class="ct-list rv">
       <a class="ct-item" href="mailto:nathanielcoop3.14159@gmail.com"><span class="k">Email</span><span class="v">nathanielcoop3.14159@gmail.com</span></a>
-      <a class="ct-item" href="https://www.instagram.com/neil_e_mc2" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@neil_e_mc2</span></a>
+      <a class="ct-item" href="https://www.instagram.com/neil_e_mc2" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@neil_e_mc2 ↗</span></a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 NATHANIEL HU</span>
-    <span>TAIPEI, TAIWAN</span>
+    <span>© <span data-year>2026</span> 胡皓承 Nathaniel Hu</span>
+    <span>Filmmaker · Artist</span>
+    <span>Based in Taipei</span>
   </div>
 </footer>
 
-<script src="../main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+# Media files are content-addressed by name: a changed cut always ships under
+# a new encode of the same path, so a long cache would serve the old one. One
+# day is the compromise — long enough to help repeat visits, short enough that
+# a re-encode reaches people the next day without a rename.
+/media/*
+  Cache-Control: public, max-age=86400
+/posters/*
+  Cache-Control: public, max-age=86400
+/img/*
+  Cache-Control: public, max-age=86400
+
+# The pages and their code must never be stale: this site has been "fixed"
+# three times only for a cached copy to show the old version.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

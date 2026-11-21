@@ -1,143 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nathaniel Hu — Video Editor · VFX Artist · Motion Designer · Software Developer</title>
-<meta name="description" content="Nathaniel Hu — a young creator who has been teaching himself video, VFX and code since junior high. Freelance, based in Taipei.">
-<meta property="og:title" content="Nathaniel Hu — Video Editor · VFX Artist · Motion Designer · Software Developer">
-<meta property="og:description" content="Self-taught since junior high, building work across video, VFX, motion and iOS development.">
-<meta property="og:image" content="../img/profile.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23141414'/><text x='50' y='68' font-size='58' font-family='Helvetica' font-weight='bold' fill='white' text-anchor='middle'>N</text></svg>">
-<link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>胡皓承 Nathaniel Hu</title>
+<meta name="description" content="胡皓承 Nathaniel Hu — 動態設計、App 開發、剪輯、插畫。一個可以走進去的房間：螢幕上放作品，牆上掛畫，鍵盤可以彈。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="胡皓承 Nathaniel Hu">
+<meta property="og:title" content="胡皓承 Nathaniel Hu">
+<meta property="og:description" content="動態設計、App 開發、剪輯、插畫。台北。">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/og.jpg">
+<meta name="theme-color" content="#03050b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff8a1f'/><text x='50' y='71' font-size='62' font-family='Helvetica' font-weight='bold' fill='%23fff' text-anchor='middle'>N</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap">
+<link rel="stylesheet" href="room.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="nav-name" href="index.html">Nathaniel<span>Hu</span></a>
-    <ul class="nav-links">
-      <li><a href="video.html">Editing</a></li>
-      <li><a href="motion.html">VFX &amp; Motion</a></li>
-      <li><a href="dev.html">Development</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="../index.html" class="lang-btn" lang="zh-TW">中</a></li>
-    </ul>
+<div class="boot" aria-hidden="true"><i></i></div>
+
+<div class="view">
+  <div class="stage"></div>
+  <div class="grade" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+</div>
+
+<nav class="room-controls" aria-label="房間工具">
+  <button class="works" hidden>全部作品</button>
+  <div>
+    <button class="full" aria-pressed="false">全螢幕</button>
+    <button class="sound" aria-pressed="false">Sound</button>
   </div>
-</header>
+</nav>
+<div class="room-error" hidden>
+  <p>房間暫時無法載入。</p>
+  <a href="list.html">開啟作品索引 ↗</a>
+</div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="avatar"><img src="../img/profile.jpg" alt="Nathaniel Hu"></div>
-    <div class="kicker">Freelance Creator — Taipei</div>
-    <h1>Nathaniel Hu<span class="zh-name" lang="zh-TW">胡皓承</span></h1>
-    <div class="roles"><span>Video Editor</span><span>VFX Artist</span><span>Motion Designer</span><span>Software Developer</span></div>
-    <p class="hero-sub">
-      I started teaching myself video, VFX and code around seventh grade. I turn story, visual ideas and engineering logic into work that can actually ship.
-      <strong>Pick a track and see how I build ideas.</strong>
-    </p>
-    <div class="hero-meta">
-      <div>STATUS<b>Available for work</b></div>
-      <div>BASE<b>Taipei, Taiwan</b></div>
-      <div>TOOLS<b>AE · Pr · Houdini · Swift</b></div>
-      <div>LANG<b>English · 中文</b></div>
-    </div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-hidden="true" inert>
+  <div class="win95">
+    <div class="bar"><span class="tty">[tty1]</span><h2 id="dialog-title"></h2><button class="x" aria-label="關閉">✕</button></div>
+    <div class="body"></div>
+    <div class="foot"></div>
   </div>
-</section>
+</div>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap rv">
-    <div class="kicker">About</div>
-    <h2>Physics student, and someone who started building ideas early.</h2>
-    <p>I study physics at National Taiwan Normal University. Around seventh grade, I wanted to become a YouTuber, so I started learning filming, editing and Adobe After Effects. Marvel-style VFX pulled me deeper, and YouTube tutorials became the way I taught myself VFX, motion, Blender and Houdini.</p>
-    <p>I've made long-form YouTube videos, Shorts and Reels, cut IG Reels with Taiwanese creator <strong>Huber (六指淵)</strong>, and produced short-form video with <strong>XG Studios</strong>. Editing is my foundation, but what really excites me is turning ordinary footage into something emotional, story-driven and memorable.</p>
-    <p>I'm also an iOS developer. <strong>Alfred</strong> started as a way to solve my own ADHD needs, then became a shipped App Store product I built myself: SwiftUI, Supabase, SQL, design, development, release and promo animation. To me, it proves that I don't just make visuals. I turn problems into products.</p>
-    <p>Fluent in English and Mandarin, currently learning tools like Logic Pro and Unity. Interesting proposals that need ideas, craft and execution are always welcome.</p>
-  </div>
-</section>
-
-<!-- THINKING -->
-<section class="thinking">
-  <div class="wrap rv">
-    <div class="kicker">How I Think</div>
-    <h2>I like chasing things that look difficult at first.</h2>
-    <div class="thought-grid">
-      <p><strong>Video</strong> is not just putting clips together. It is pacing, emotion and story.</p>
-      <p><strong>VFX and motion</strong> fascinate me because they start from nothing and turn ordinary footage into something memorable.</p>
-      <p><strong>Code</strong> lets me break down a problem, study it, and build a real solution people can use, like Alfred.</p>
-    </div>
-  </div>
-</section>
-
-<!-- DOORS -->
-<section class="doors">
-  <div class="wrap">
-
-    <a class="door rv" href="video.html">
-      <div>
-        <div class="door-idx">01 / VIDEO EDITING</div>
-        <h2>Editing &amp; Short-form <span class="arr">→</span></h2>
-        <p>IG Reels, long-form YouTube and sponsored content. Pacing, punchlines and emotion — edits people don't swipe away from.</p>
-        <div class="door-tags"><span class="tag">Premiere Pro</span><span class="tag">Reels</span><span class="tag">YouTube</span><span class="tag">Sponsored</span></div>
-      </div>
-      <div class="door-media trio">
-        <img src="../img/ig-01-workout.jpg" alt="Workout montage reel" loading="lazy">
-        <img src="../img/ig-07.jpg" alt="Dumbbell Cup reel" loading="lazy">
-        <img src="../img/ig-03-funnyvfx.jpg" alt="Funny VFX reel" loading="lazy">
-      </div>
-    </a>
-
-    <a class="door rv" href="motion.html">
-      <div>
-        <div class="door-idx">02 / VFX &amp; MOTION</div>
-        <h2>VFX &amp; Motion Design <span class="arr">→</span></h2>
-        <p>After Effects compositing, Houdini simulation, motion graphics. From Iron Man suit-ups to fluid sims — all self-made.</p>
-        <div class="door-tags"><span class="tag">After Effects</span><span class="tag">Houdini</span><span class="tag">Blender</span><span class="tag">Motion Graphics</span></div>
-      </div>
-      <div class="door-media">
-        <video data-src="../media/ironman-final.mp4" poster="../posters/ironman-final.jpg" muted loop playsinline preload="none" aria-label="Iron Man suit-up VFX"></video>
-      </div>
-    </a>
-
-    <a class="door rv" href="dev.html">
-      <div>
-        <div class="door-idx">03 / APP DEVELOPMENT</div>
-        <h2>App Development <span class="arr">→</span></h2>
-        <p>Indie-built iOS app “Alfred”, live on the App Store — SwiftUI + Supabase, with design, code and promo animation all done solo.</p>
-        <div class="door-tags"><span class="tag">SwiftUI</span><span class="tag">Supabase</span><span class="tag">App Store</span></div>
-      </div>
-      <div class="door-media logo">
-        <img src="../img/alfred-logo-mark.png" alt="Alfred App logo" loading="lazy">
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="wrap contact-inner">
-    <div class="kicker">Contact</div>
-    <h2>Let's make something cool.</h2>
-    <p class="lead">Editing, VFX & motion, app development — open to all of it, in English or Mandarin.</p>
-    <div class="ct-list">
-      <a class="ct-item" href="mailto:nathanielcoop3.14159@gmail.com"><span class="k">Email</span><span class="v">nathanielcoop3.14159@gmail.com</span></a>
-      <a class="ct-item" href="https://www.instagram.com/neil_e_mc2" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@neil_e_mc2</span></a>
-      <a class="ct-item" href="https://www.youtube.com/@nathaniel3.1415" target="_blank" rel="noopener"><span class="k">YouTube</span><span class="v">@nathaniel3.1415</span></a>
-      <div class="ct-item"><span class="k">Discord</span><span class="v">nathan_physics</span></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 NATHANIEL HU</span>
-    <span>TAIPEI, TAIWAN</span>
-  </div>
-</footer>
-
-<script src="../main.js"></script>
+<noscript><p style="padding:24px;font-family:monospace">這個頁面需要 JavaScript。</p></noscript>
+<script src="room.js"></script>
 </body>
 </html>
