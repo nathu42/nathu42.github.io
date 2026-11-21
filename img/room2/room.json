@@ -538,12 +538,13 @@
    "size": "sm"
   },
   {
-   "slug": "dino",
-   "w": 698,
-   "h": 656,
-   "ar": 1.064,
-   "title": "Ms. Dinosaur Bones",
-   "kind": "Graphite",
+   "slug": "YC",
+   "image": "YC.png",
+   "w": 2048,
+   "h": 2048,
+   "ar": 1,
+   "title": "YC.png",
+   "kind": "Digital",
    "size": "sm"
   },
   {

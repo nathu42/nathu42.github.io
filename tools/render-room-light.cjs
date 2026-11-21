@@ -153,7 +153,7 @@ async function layer(id, spec, on, filename, rawLayers) {
   }
 }
 async function wallArt(art) {
-  const source = path.join(root, 'img/room2/art', art.slug + '.webp');
+  const source = path.join(root, 'img/room2/art', art.image || art.slug + '.webp');
   const { data, info } = await sharp(source).resize({ height: 560, withoutEnlargement: true })
     .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const light = art.size === 'sm' ? [.41,.45,.54] : [.66,.69,.76];

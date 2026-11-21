@@ -212,7 +212,7 @@
     return d;
   }
 
-  fetch(A + 'room.json').then(r => {
+  fetch(A + 'room.json?v=2').then(r => {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(man => {
@@ -397,8 +397,7 @@
         // opens the painting as painted.
         el.innerHTML = `<img src="${roomArt('art/wall/' + a.slug)}" alt="${esc(a.title)}" draggable="false">`;
         el.setAttribute('aria-label', a.title);
-        el.addEventListener('click', () => openPhoto({ src: A + 'art/' + a.slug + '.webp',
-                                                       cap: a.title + ' — ' + a.kind }));
+        el.addEventListener('click', () => openArt(a));
         wall.appendChild(el);
         x += w + gap;
       });
@@ -717,7 +716,7 @@
       if (!c) return;
       if (c.dataset.art) {
         const a = M.art.find(x => x.slug === c.dataset.art);
-        openPhoto({ src: A + 'art/' + a.slug + '.webp', cap: a.title + ' — ' + a.kind });
+        openArt(a);
       } else {
         closeModal();
         if (playWork) playWork(+c.dataset.i);
@@ -819,6 +818,10 @@
     if (modal.classList.contains('open')) closeModal();
   });
   // Full size, because the point of a drawing is the drawing.
+  function openArt(art) {
+    const file = art.image || art.slug + '.webp';
+    openPhoto({ src: A + 'art/' + file, cap: art.title + ' — ' + art.kind });
+  }
   function openPhoto(p) {
     const photo = `<div class="shot"><img src="${p.src}" alt="${esc(p.cap)}"></div>`;
     const bio = p.bio ? `<ul class="bio" aria-label="Bio">${p.bio.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : '';
