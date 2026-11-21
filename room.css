@@ -313,6 +313,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .layer.door{transition:transform .95s var(--ease)}
 .layer.door.ajar{transform:translateX(-100%)}
+.door-hot{-webkit-tap-highlight-color:transparent}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
 
 .layer.boxstate{visibility:hidden}
@@ -332,8 +333,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     radial-gradient(ellipse at 50% 42%,#fff 22%,#ecf4ff 61%,#a9c4ef 100%);
 }
 /* The transparent padding below the shoes is about 3% of the source. */
-#dance video{object-position:center bottom;transform:translateY(3.1%)}
-#dance.playing::before{
+#dance video,#dance .dance-still{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:contain;object-position:center bottom;transform:translateY(3.1%);
+}
+#dance.playing .dance-still{visibility:hidden}
+#dance.on::before{
   content:'';position:absolute;left:28%;width:52%;bottom:-1.1%;height:3.2%;
   background:radial-gradient(ellipse,rgba(32,43,64,.49),transparent 70%);
 }

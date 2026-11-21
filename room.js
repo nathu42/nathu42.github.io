@@ -215,7 +215,8 @@
 
     const dance = addSurface('dance', [[417,220],[1385,220],[1385,1860],[417,1860]],
                              968, 1640, 'clipvid');
-    dance.innerHTML = `<video class="av" playsinline muted preload="metadata" src="${clip('dance')}"></video>`;
+    dance.innerHTML = `<img class="dance-still" src="${A}dance-first.webp" alt="">
+      <video class="av" playsinline muted preload="auto" src="${clip('dance')}?v=2"></video>`;
 
     const doorEl = addLayer(L.door, 'door sh');
 
@@ -409,24 +410,43 @@
   /* ---- the door ---------------------------------------------------------- */
   function buildDoor(doorEl, dance, man) {
     const hot = addHotspot('button', 'DO NOT OPEN', bboxOf(man.quads.doorway));
+    hot.classList.add('door-hot');
     const v = $('video', dance);
     let open = false;
+    let transition = 0;
+
     const setOpen = on => {
       open = on;
+      const cycle = ++transition;
+      const alreadyVisible = dance.classList.contains('on');
       doorEl.classList.toggle('ajar', on);
-      dance.classList.toggle('on', on);
       hot.setAttribute('aria-expanded', String(on));
       if (on) {
-        v.currentTime = 0;
-        v.play().catch(() => { /* Leave the doorway open if the clip is unavailable. */ });
-      } else {
-        v.pause();
-        dance.classList.remove('playing');
+        dance.classList.add('on');
+        if (!alreadyVisible || v.ended) {
+          dance.classList.remove('playing');
+          if (v.ended) v.currentTime = 0;
+        }
+        // Keep the first frame visible while playback is unavailable.
+        if (v.paused) v.play().catch(() => {});
+        return;
       }
+
+      // The door sits above the video. Keep the picture live until the same
+      // transform that covers it has finished, including when a tap reverses it.
+      const slides = doorEl.getAnimations().filter(animation => animation.transitionProperty === 'transform');
+      Promise.allSettled(slides.map(animation => animation.finished)).then(() => {
+        if (open || cycle !== transition) return;
+        v.pause();
+        dance.classList.remove('on', 'playing');
+        if (v.readyState > HTMLMediaElement.HAVE_NOTHING) v.currentTime = 0;
+      });
     };
     hot.setAttribute('aria-expanded', 'false');
     hot.addEventListener('click', () => setOpen(!open));
-    v.addEventListener('playing', () => { if (open) dance.classList.add('playing'); });
+    v.addEventListener('playing', () => {
+      if (dance.classList.contains('on')) dance.classList.add('playing');
+    });
     v.addEventListener('ended', () => {
       if (open) setOpen(false);
     });
