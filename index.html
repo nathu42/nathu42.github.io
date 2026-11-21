@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>胡皓承 Nathaniel Hu</title>
-<meta name="description" content="胡皓承 Nathaniel Hu — 動態設計、App 開發、剪輯、插畫。一個可以走進去的房間：螢幕上放作品，牆上掛畫，鍵盤可以彈。">
+<title>Nathaniel Hu</title>
+<meta name="description" content="Nathaniel Hu — Motion design, app development, video editing, and illustration in an interactive room.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="胡皓承 Nathaniel Hu">
-<meta property="og:title" content="胡皓承 Nathaniel Hu">
-<meta property="og:description" content="動態設計、App 開發、剪輯、插畫。台北。">
+<meta property="og:site_name" content="Nathaniel Hu">
+<meta property="og:title" content="Nathaniel Hu">
+<meta property="og:description" content="Motion design, app development, video editing, and illustration. Based in Taipei.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="zh_TW">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="img/og.jpg">
 <meta name="theme-color" content="#03050b">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap">
-<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="room.css?v=3">
 </head>
 <body>
 
@@ -32,27 +32,27 @@
   <div class="vig" aria-hidden="true"></div>
 </div>
 
-<nav class="room-controls" aria-label="房間工具">
-  <button class="works" hidden>全部作品</button>
+<nav class="room-controls" aria-label="Room controls">
+  <button class="works" hidden>All Work</button>
   <div>
-    <button class="full" aria-pressed="false">全螢幕</button>
+    <button class="full" aria-pressed="false">Fullscreen</button>
     <button class="sound" aria-pressed="false">Sound</button>
   </div>
 </nav>
 <div class="room-error" hidden>
-  <p>房間暫時無法載入。</p>
-  <a href="list.html">開啟作品索引 ↗</a>
+  <p>The room is temporarily unavailable.</p>
+  <a href="list.html">Open the work index ↗</a>
 </div>
 
 <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-hidden="true" inert>
   <div class="win95">
-    <div class="bar"><span class="tty">[tty1]</span><h2 id="dialog-title"></h2><button class="x" aria-label="關閉">✕</button></div>
+    <div class="bar"><span class="tty">[tty1]</span><h2 id="dialog-title"></h2><button class="x" aria-label="Close">✕</button></div>
     <div class="body"></div>
     <div class="foot"></div>
   </div>
 </div>
 
-<noscript><p style="padding:24px;font-family:monospace">這個頁面需要 JavaScript。</p></noscript>
-<script src="room.js?v=2"></script>
+<noscript><p style="padding:24px;font-family:monospace">This page requires JavaScript.</p></noscript>
+<script src="room.js?v=3"></script>
 </body>
 </html>

@@ -507,7 +507,7 @@
    "h": 582,
    "ar": 1.079,
    "title": "Billie",
-   "kind": "\u925b\u7b46",
+   "kind": "Graphite",
    "size": "sm"
   },
   {
@@ -516,7 +516,7 @@
    "h": 658,
    "ar": 1.0304,
    "title": "Superman",
-   "kind": "\u925b\u7b46",
+   "kind": "Graphite",
    "size": "sm"
   },
   {
@@ -525,7 +525,7 @@
    "h": 612,
    "ar": 0.9804,
    "title": "Batman",
-   "kind": "\u925b\u7b46",
+   "kind": "Graphite",
    "size": "sm"
   },
   {
@@ -534,7 +534,7 @@
    "h": 610,
    "ar": 1.0754,
    "title": "Patrick",
-   "kind": "\u925b\u7b46",
+   "kind": "Graphite",
    "size": "sm"
   },
   {
@@ -543,7 +543,7 @@
    "h": 656,
    "ar": 1.064,
    "title": "Ms. Dinosaur Bones",
-   "kind": "\u925b\u7b46",
+   "kind": "Graphite",
    "size": "sm"
   },
   {
@@ -552,7 +552,7 @@
    "h": 658,
    "ar": 1.0213,
    "title": "Goddess of Flame",
-   "kind": "\u5f69\u8272",
+   "kind": "Color",
    "size": "lg"
   },
   {
@@ -561,7 +561,7 @@
    "h": 2000,
    "ar": 0.695,
    "title": "Otter in a Desert",
-   "kind": "\u6d77\u5831",
+   "kind": "Poster",
    "size": "lg"
   },
   {
@@ -570,7 +570,7 @@
    "h": 1500,
    "ar": 0.6947,
    "title": "Link vs. Dark Link",
-   "kind": "\u6578\u4f4d",
+   "kind": "Digital",
    "size": "lg"
   },
   {
@@ -579,7 +579,7 @@
    "h": 2000,
    "ar": 0.695,
    "title": "Rain",
-   "kind": "\u6578\u4f4d",
+   "kind": "Digital",
    "size": "lg"
   }
  ],

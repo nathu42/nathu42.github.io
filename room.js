@@ -23,8 +23,8 @@
     ['10/22 講座', 'gym-04', true],
     ['鋼鐵人著裝 VFX', 'ironman-final'],
     ['打水機', 'water-final'],
-    ['Alfred App｜功能介紹', 'alfred-features'],
-    ['Alfred App｜通知情境', 'alfred-notify']
+    ['Alfred App | Features', 'alfred-features'],
+    ['Alfred App | Notifications', 'alfred-notify']
   ].map(([t, file, mobile, reel], i) => ({
     n: String(i + 1).padStart(2, '0'),
     t,
@@ -213,8 +213,8 @@
     const L = Object.fromEntries(man.layers.map(l => [l.slug, l]));
     addLayer(L.room);
 
-    const dance = addSurface('dance', [[417,220],[1385,220],[1385,1841],[417,1841]],
-                             968, 1621, 'clipvid');
+    const dance = addSurface('dance', [[417,220],[1385,220],[1385,1860],[417,1860]],
+                             968, 1640, 'clipvid');
     dance.innerHTML = `<video class="av" playsinline muted preload="metadata" src="${clip('dance')}"></video>`;
 
     const doorEl = addLayer(L.door, 'door sh');
@@ -228,7 +228,7 @@
       // Deadpan on purpose: the caption is the file name and nothing else.
       const PH = [
         { src: A + 'arm.webp', cap: 'arm.jpg' },
-        { src: A + 'roe.webp', cap: '鮭魚卵.jpg' },
+        { src: A + 'roe.webp', cap: 'salmon-roe.jpg' },
         { src: A + 'nap.webp', cap: 'IMG_5.jpg', bio: BIO }][i];
       const s = addSurface('ph'+i, man.quads[p], 256, 150, 'photo is-target');
       s.innerHTML = `<img src="${PH.src}" alt="${esc(PH.cap)}">`;
@@ -251,10 +251,12 @@
     ['keys','mouse','dish'].forEach(s => addLayer(L[s], 'sh'));
     addLayer(L.lamp);
     addLayer(L.headphones, 'sh');   // they hang ON the lamp, not behind it
+    buildDeskLighting();
     const sL = addSurface('sL', man.quads.screenL, 310, 500, 'is-target');
     const sR = addSurface('sR', man.quads.screenR, 744, 494, 'is-target');
-    addLayer(L.monitors, 'sh');
-    addLayer(L.superman, 'sh');
+    addLayer(L.monitors, 'monitor-frame');
+    addLightingLayer('figure-shadow', [2125, 1255, 265, 88]);
+    addLayer(L.superman, 'desk-figure');
     addLayer(L.backpack, 'sh');
 
     // The box: closed until someone opens it. The falling clip sits ABOVE
@@ -322,18 +324,29 @@
     });
   }
 
+  function addLightingLayer(className, rect) {
+    const layer = document.createElement('div');
+    layer.className = 'light-layer ' + className;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.zIndex = ++z;
+    stage.appendChild(layer);
+    return place(layer, ...rect);
+  }
+
+  function buildDeskLighting() {
+    addLightingLayer('wall-spill', [1320, 520, 1600, 1160]);
+    addLightingLayer('table-light', [1690, 1155, 1580, 385]);
+    addLightingLayer('lamp-falloff', [1690, 1155, 1580, 385]);
+    addLightingLayer('bulb-shade', [1900, 265, 190, 205]);
+  }
+
   function buildLamp() {
-    const shade = document.createElement('div');
-    shade.className = 'lamp-shade';
-    shade.style.zIndex = ++z;
-    stage.appendChild(shade);
-    place(shade, 1510, 224, 1130, 1350);
-    const toggle = addHotspot('button', '檯燈', [1910, 278, 168, 190]);
+    const toggle = addHotspot('button', 'Desk lamp', [1910, 278, 168, 190]);
     toggle.setAttribute('aria-pressed', 'true');
     toggle.addEventListener('click', () => {
-      const on = toggle.getAttribute('aria-pressed') === 'true';
-      toggle.setAttribute('aria-pressed', String(!on));
-      shade.classList.toggle('visible', on);
+      const off = toggle.getAttribute('aria-pressed') === 'true';
+      toggle.setAttribute('aria-pressed', String(!off));
+      stage.classList.toggle('lamp-off', off);
     });
   }
 
@@ -421,7 +434,7 @@
 
   /* ---- the box ---------------------------------------------------------- */
   function buildBox(boxOpen, boxClosed, jump) {
-    const hot = addHotspot('button', '箱子', [3860, 620, 1000, 1340]);
+    const hot = addHotspot('button', 'Box', [3860, 620, 1000, 1340]);
     const v = $('video', jump);
     let timer = 0;
     const shut = () => {
@@ -464,12 +477,12 @@
     el.innerHTML = '<div class="note-in"></div>';
     const render = () => {
       const msgs = board;
-      $('.note-in', el).innerHTML = '<p class="note-h">留言</p>' +
-        (msgs.length ? msgs.slice(-8).map(m => `<p><b>${esc(m.who||'匿名')}</b> ${esc(m.text)}</p>`).join('')
-                     : '<p class="note-e">還沒有人留言</p>');
+      $('.note-in', el).innerHTML = '<p class="note-h">Guestbook</p>' +
+        (msgs.length ? msgs.slice(-8).map(m => `<p><b>${esc(m.who||'Anonymous')}</b> ${esc(m.text)}</p>`).join('')
+                     : '<p class="note-e">No entries yet</p>');
     };
     render();
-    activateSurface(el, '留言板', openComments);
+    activateSurface(el, 'Guestbook', openComments);
     window.__renderNote = render;
   }
 
@@ -484,26 +497,26 @@
       ${VHS}</div>`;
     const list = $('.reel-list', sL);
     sL.tabIndex = 0;
-    sL.setAttribute('aria-label', '影片清單，可用方向鍵選擇影片');
+    sL.setAttribute('aria-label', 'Reel. Use the arrow keys to browse videos.');
     list.innerHTML = WORKS.map((w,i) =>
       `<div class="reel-item" data-i="${i}"><span class="no">${w.n}</span><b>${w.t}</b></div>`).join('') +
-      `<div class="reel-item more" data-more="1"><span class="no">+</span><b>全部作品</b></div>`;
+      `<div class="reel-item more" data-more="1"><span class="no">+</span><b>All Work</b></div>`;
 
     sR.innerHTML = `<div class="play">
       <video playsinline loop preload="none" muted></video>
       <p class="media-status" role="status" hidden></p>
       <div class="deck"><div class="osd">
         <p class="l1">■ NO MEDIA</p><p class="l2">VHS &nbsp;SP&nbsp; CH&minus;01</p>
-        <p class="l3">▶ 從左邊的螢幕選一捲</p><p class="ctr">0:00:00</p></div></div>
+        <p class="l3">▶ Select a tape on the left</p><p class="ctr">0:00:00</p></div></div>
       <a class="store" href="https://apps.apple.com/tw/app/alfred/id6762342807"
          target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
         App Store</a>
       <div class="meta">
         <span class="title"></span><span class="clock" data-clock>--:--</span>
-        <a class="reel-ig" target="_blank" rel="noopener noreferrer" hidden aria-label="在 Instagram 看">IG ↗</a>
-        <button class="vol" aria-label="音量" disabled><span class="volbar"></span></button>
-        <button class="fs" aria-label="全螢幕播放" disabled>⤢</button>
+        <a class="reel-ig" target="_blank" rel="noopener noreferrer" hidden aria-label="View on Instagram">IG ↗</a>
+        <button class="vol" aria-label="Volume" disabled><span class="volbar"></span></button>
+        <button class="fs" aria-label="Play fullscreen" disabled>⤢</button>
       </div>${VHS}</div>`;
     const video = $('video', sR), title = $('.title', sR), bars = $('.volbar', sR);
     let vol = 0; const VOLS = 5;
@@ -570,7 +583,7 @@
       clearTimeout(loadingTimer);
       loadingTimer = setTimeout(() => {
         if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-          status.textContent = '載入影片中…';
+          status.textContent = 'Loading video…';
           status.hidden = false;
         }
       }, 500);
@@ -587,7 +600,7 @@
         video.src = w.src;
         video.play().catch(() => {});
       } else {
-        status.textContent = '影片暫時無法播放，重新選取可再試一次。';
+        status.textContent = 'Video unavailable. Select it again to retry.';
         status.hidden = false;
       }
     });
@@ -676,10 +689,10 @@
         <span class="thumb"><img src="${A}art/wall/${a.slug}.webp" alt="" loading="lazy"></span>
         <span class="cap"><b>${esc(a.title)}</b><i>${esc(a.kind)}</i></span>
       </button>`).join('');
-    openModal('[all]', '全部作品',
-      `<div class="grid-h">影片</div><div class="grid">${films}</div>
-       <div class="grid-h">繪圖</div><div class="grid">${art}</div>`,
-      '<a class="index-link" href="list.html">作品索引 ↗</a>');
+    openModal('[all]', 'All Work',
+      `<div class="grid-h">Video</div><div class="grid">${films}</div>
+       <div class="grid-h">Illustration</div><div class="grid">${art}</div>`,
+      '<a class="index-link" href="list.html">Work Index ↗</a>');
     $('.body', modal).addEventListener('click', e => {
       const c = e.target.closest('.cell');
       if (!c) return;
@@ -824,31 +837,31 @@
     const draw = (note) => {
       if (!modal.classList.contains('open') || !log.isConnected) return;
       log.innerHTML = board.length
-        ? board.slice(-60).map(m => `<div class="line"><span class="who">${esc(m.who || '匿名')}</span>` +
+        ? board.slice(-60).map(m => `<div class="line"><span class="who">${esc(m.who || 'Anonymous')}</span>` +
             `<span class="txt">${esc(m.text)}</span></div>`).join('')
-        : '<div class="empty">&gt; 還沒有人留言。</div>';
+        : '<div class="empty">&gt; No entries yet。</div>';
       log.scrollTop = log.scrollHeight;
       const w = $('.note-warn', modal);
       if (w) w.textContent = note || '';
     };
-    openModal('[tty1]', '留言板 — guestbook', '<div class="log"></div>',
+    openModal('[tty1]', 'Guestbook', '<div class="log"></div>',
       `<form class="compose">
-         <input name="who" placeholder="暱稱（可留空）" maxlength="16" autocomplete="off"
+         <input name="who" placeholder="Name (optional)" maxlength="16" autocomplete="off"
                 autocorrect="off" autocapitalize="off" spellcheck="false">
-         <input name="text" placeholder="說點什麼…" maxlength="140" required autocomplete="off">
-         <button type="submit">送出</button>
+         <input name="text" placeholder="Leave a message…" maxlength="140" required autocomplete="off">
+         <button type="submit">Post</button>
        </form>
        <p class="note-warn"></p>`);
     const log = $('.log', modal);
-    draw('連線中…');
-    pullBoard().then(ok => draw(ok ? '' : '讀不到留言板，可能是離線。'));
+    draw('Connecting…');
+    pullBoard().then(ok => draw(ok ? '' : 'Could not load the guestbook.'));
 
     $('.compose', modal).addEventListener('submit', async e => {
       e.preventDefault();
       const f = e.target, text = f.text.value.trim();
       if (!text) return;
       const btn = $('button', f);
-      btn.disabled = true; draw('送出中…');
+      btn.disabled = true; draw('Posting…');
       try {
         const r = await fetch(API, {
           method: 'POST',
@@ -859,12 +872,12 @@
         if (r.ok && d.ok && Array.isArray(d.entries)) {
           cache(d.entries); f.text.value = ''; draw('');
         } else if (r.status === 429) {
-          draw('太快了，等幾秒再送。');
+          draw('Wait a few seconds and try again.');
         } else {
-          draw('送不出去：' + (d.error || r.status));
+          draw('Could not post: ' + (d.error || r.status));
         }
       } catch (err) {
-        draw('送不出去，請檢查連線。');
+        draw('Could not post. Check your connection.');
       }
       btn.disabled = false;
     });
@@ -881,14 +894,14 @@
       if (fsOn()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       else await enterFullscreen.call(root);
     } catch {
-      fsBtn.textContent = '全螢幕不可用';
+      fsBtn.textContent = 'Fullscreen unavailable';
     }
   });
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev =>
     document.addEventListener(ev, () => {
       const roomFullscreen = (document.fullscreenElement || document.webkitFullscreenElement) === root;
       fsBtn.setAttribute('aria-pressed', String(roomFullscreen));
-      fsBtn.textContent = roomFullscreen ? '離開全螢幕' : '全螢幕';
+      fsBtn.textContent = roomFullscreen ? 'Exit fullscreen' : 'Fullscreen';
       requestAnimationFrame(() => fit(true));
     }));
   const snd = $('.sound');

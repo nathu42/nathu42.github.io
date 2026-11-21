@@ -727,11 +727,11 @@
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', 'Video player');
     lb.innerHTML = `
-      <button class="lb-close" aria-label="關閉播放器 Close"></button>
+      <button class="lb-close" aria-label="Close player"></button>
       <div class="lb-stage">
         <video controls playsinline preload="none"></video>
         <div class="lb-cap"><h4></h4><p></p></div>
-        <a class="lb-ext" target="_blank" rel="noopener">在 Instagram 看 ↗</a>
+        <a class="lb-ext" target="_blank" rel="noopener">View on Instagram ↗</a>
       </div>`;
     document.body.appendChild(lb);
 

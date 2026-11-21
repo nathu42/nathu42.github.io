@@ -1,18 +1,18 @@
-# Nathaniel 胡皓承 Portfolio
+# Nathaniel Hu Portfolio
 
-手繪互動房間與個人作品集。
+An interactive hand-drawn room and a work index in English, with original project titles.
 
-- `index.html`、`room.css`、`room.js` 組成互動首頁。
-- `list.html` 與 `en/index.html` 分別是中、英文作品索引。
-- `video.html`、`motion.html`、`art.html`、`dev.html` 是分類頁，英文版在 `en/`。
-- 房間圖層和座標在 `img/room2/`。影片與封面分別在 `media/` 和 `posters/`。
+- `index.html`, `room.css`, and `room.js` make up the interactive room.
+- `list.html` is the work index. `video.html`, `motion.html`, `art.html`, and `dev.html` are the category pages.
+- The former `en/` URLs forward to the equivalent English pages.
+- Room artwork and coordinates are in `img/room2/`. Videos and cover images are in `media/` and `posters/`.
 
-## 本機預覽
+## Local preview
 
-在專案目錄執行 `python3 -m http.server 8765`，再開啟 `http://localhost:8765/`。
+Run `python3 -m http.server 8765` in the project directory, then open [the local preview](http://localhost:8765/).
 
-## GitHub Pages
+## Deployment and guestbook
 
-`nathu42/nathu42.github.io` 的 `main` 分支根目錄是 GitHub Pages 的發布來源。推送網站檔案後，Pages 會自動部署到 [nathu42.github.io](https://nathu42.github.io/)。
+GitHub Pages publishes the root of the `main` branch of `nathu42/nathu42.github.io`. The public site is [nathu42.github.io](https://nathu42.github.io/).
 
-GitHub Pages 上的留言板使用既有的 Netlify 留言 API。Netlify 部署則使用同站的 `/api/guestbook`。留言 API 的原始碼位於 `netlify/functions/guestbook.mjs`。
+The GitHub Pages site calls the [guestbook API on the Netlify project nathu05](https://nathu05.netlify.app/api/guestbook). The Netlify version of the site uses the same endpoint on its own domain. `netlify/functions/guestbook.mjs` stores messages in the `guestbook` Netlify Blobs store at key `board`.

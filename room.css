@@ -42,15 +42,40 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   position:absolute;inset:0;pointer-events:none;z-index:43;
   background:linear-gradient(180deg, rgba(5,8,20,.13), rgba(3,6,14,.22));
 }
-.lamp-shade{
-  position:absolute;pointer-events:none;opacity:0;
-  background:
-    radial-gradient(ellipse 13% 10% at 43% 10%, rgba(8,12,25,.88), transparent 100%),
-    radial-gradient(ellipse 24% 49% at 43% 55%, rgba(10,13,25,.52), transparent 100%),
-    radial-gradient(ellipse 49% 20% at 51% 80%, rgba(9,12,21,.78), transparent 100%);
-  transition:opacity .22s ease-out;
+/* Control the baked spill before drawing the live monitor surfaces. The
+   tabletop pools follow the desk plane, leaving its front edge in shadow. */
+.light-layer{position:absolute;pointer-events:none}
+.wall-spill{
+  background:radial-gradient(ellipse at 47% 57%,
+    rgba(12,15,25,.49) 0%,rgba(14,18,30,.31) 34%,transparent 70%);
 }
-.lamp-shade.visible{opacity:1}
+.table-light,.lamp-falloff{
+  clip-path:polygon(11% 24%,92% 0%,100% 72%,0 100%);
+}
+.table-light{
+  background:
+    radial-gradient(ellipse 27% 48% at 23% 47%,rgba(248,170,85,.14),transparent 100%),
+    radial-gradient(ellipse 40% 61% at 54% 39%,rgba(11,15,24,.46),transparent 100%),
+    linear-gradient(174deg,transparent 42%,rgba(9,13,23,.36) 100%);
+}
+.lamp-falloff{
+  background:radial-gradient(ellipse 45% 67% at 24% 44%,
+    rgba(12,16,27,.62),rgba(12,16,27,.32) 55%,transparent 100%);
+}
+.bulb-shade{
+  background:radial-gradient(ellipse at 56% 50%,
+    rgba(10,13,23,.86),rgba(10,13,23,.50) 49%,transparent 73%);
+}
+.lamp-falloff,.bulb-shade{opacity:0;transition:opacity .18s ease-out}
+.lamp-off .lamp-falloff,.lamp-off .bulb-shade{opacity:1}
+
+.monitor-frame{filter:brightness(.75) contrast(1.16)}
+.lamp-off .monitor-frame{filter:brightness(.57) contrast(1.16)}
+.desk-figure{filter:contrast(1.28) brightness(.59) saturate(1.24)}
+.lamp-off .desk-figure{filter:contrast(1.28) brightness(.46) saturate(1.13)}
+.figure-shadow{
+  background:radial-gradient(ellipse at center,rgba(13,14,21,.62),rgba(13,14,21,.24) 40%,transparent 70%);
+}
 .vig{
   position:absolute;inset:0;z-index:44;pointer-events:none;
   background:radial-gradient(ellipse at 46% 46%, transparent 50%, rgba(0,0,0,.34) 84%, rgba(0,0,0,.66) 100%);
@@ -253,6 +278,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .expanded-video video{display:block;width:100%;max-height:calc(100dvh - 90px);background:#000}
 .art-modal .shot img{width:100%;max-height:calc(100dvh - 84px);object-fit:contain}
 .portrait{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:20px}
+.portrait .shot{aspect-ratio:5/4}
+.win95 .portrait .shot img{
+  position:absolute;top:50%;left:50%;width:122%;max-width:none;
+  transform:translate(-50%,-50%);
+}
 .bio{list-style:none;color:#edf1fa;font-size:clamp(10px,1.8vw,14px);line-height:1.6}
 .bio li:first-child{color:var(--lamp);margin-bottom:.5em}
 .bio li:last-child{color:#8fa8dd}
@@ -263,7 +293,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .compose input:first-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
-  .stage,.reel-list,.layer.door,.lamp-shade,.modal,.win95{transition:none}
+  .stage,.reel-list,.layer.door,.lamp-falloff,.bulb-shade,.modal,.win95{transition:none}
   .surface.win i{animation:none}
   .boot{display:none}
 }
@@ -297,15 +327,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .surface.clipvid.playing video{visibility:visible}
 #dance{
-  background:radial-gradient(ellipse at 50% 42%,#fff 22%,#ecf4ff 61%,#a9c4ef 100%);
+  background:
+    linear-gradient(to bottom,transparent 97%,rgba(107,127,162,.36) 98%,rgba(65,80,101,.7) 100%),
+    radial-gradient(ellipse at 50% 42%,#fff 22%,#ecf4ff 61%,#a9c4ef 100%);
 }
-#dance video{object-position:center bottom}
-#jump video{clip-path:inset(0 0 22% 0)}
+/* The transparent padding below the shoes is about 3% of the source. */
+#dance video{object-position:center bottom;transform:translateY(3.1%)}
+#dance.playing::before{
+  content:'';position:absolute;left:28%;width:52%;bottom:-1.1%;height:3.2%;
+  background:radial-gradient(ellipse,rgba(32,43,64,.49),transparent 70%);
+}
+/* Trace the near lip of boxopen.webp from the left flap to the front corner
+   and across the front panel. Coordinates are relative to the jump surface. */
+#jump video{
+  clip-path:polygon(0 0,100% 0,100% 82.3%,86.3% 83.6%,72.7% 85.2%,57% 86.7%,
+    46.9% 83%,34.9% 78.5%,23.5% 74.3%,14.7% 71%,6.2% 67.7%,0 65.2%);
+}
 
 .view.pannable{cursor:grab}
 .view.pannable:active{cursor:grabbing}
 #ph0 img{object-position:50% 57%}
-#ph2 img{transform:scale(1.28);transform-origin:50% 42%}
+#ph2 img{transform:scale(1.22);transform-origin:50% 50%}
 
 /* ── the App Store hand-off ───────────────────────────────────────────────
    Alfred is the one piece with somewhere to go afterwards. */
