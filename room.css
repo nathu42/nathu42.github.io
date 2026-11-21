@@ -38,47 +38,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage.snap{transition:none}
 .layer{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 
-.grade{
-  position:absolute;inset:0;pointer-events:none;z-index:43;
-  background:linear-gradient(180deg, rgba(5,8,20,.13), rgba(3,6,14,.22));
-}
-/* Control the baked spill before drawing the live monitor surfaces. The
-   tabletop pools follow the desk plane, leaving its front edge in shadow. */
+/* The painted artwork carries the lighting. A lamp switch selects the
+   matching exposure for each illuminated surface and its contact shadow. */
 .light-layer{position:absolute;pointer-events:none}
-.wall-spill{
-  background:radial-gradient(ellipse at 47% 57%,
-    rgba(12,15,25,.49) 0%,rgba(14,18,30,.31) 34%,transparent 70%);
+.lighting-off,.lamp-off .lighting-on{visibility:hidden}
+.lamp-off .lighting-off{visibility:visible}
+.bulb-bloom{
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,199,113,.29),transparent 68%);
 }
-.table-light,.lamp-falloff{
-  clip-path:polygon(11% 24%,92% 0%,100% 72%,0 100%);
+.lamp-off .bulb-bloom{opacity:0}
+.door-spill{
+  background:radial-gradient(ellipse 54% 72% at 49% 0,
+    rgba(182,214,252,.28),rgba(145,178,225,.13) 57%,transparent 100%);
+  opacity:0;
+  transition:opacity .36s var(--ease);
 }
-.table-light{
-  background:
-    radial-gradient(ellipse 27% 48% at 23% 47%,rgba(248,170,85,.14),transparent 100%),
-    radial-gradient(ellipse 40% 61% at 54% 39%,rgba(11,15,24,.46),transparent 100%),
-    linear-gradient(174deg,transparent 42%,rgba(9,13,23,.36) 100%);
-}
-.lamp-falloff{
-  background:radial-gradient(ellipse 45% 67% at 24% 44%,
-    rgba(12,16,27,.62),rgba(12,16,27,.32) 55%,transparent 100%);
-}
-.bulb-shade{
-  background:radial-gradient(ellipse at 56% 50%,
-    rgba(10,13,23,.86),rgba(10,13,23,.50) 49%,transparent 73%);
-}
-.lamp-falloff,.bulb-shade{opacity:0;transition:opacity .18s ease-out}
-.lamp-off .lamp-falloff,.lamp-off .bulb-shade{opacity:1}
-
-.monitor-frame{filter:brightness(.75) contrast(1.16)}
-.lamp-off .monitor-frame{filter:brightness(.57) contrast(1.16)}
-.desk-figure{filter:contrast(1.28) brightness(.59) saturate(1.24)}
-.lamp-off .desk-figure{filter:contrast(1.28) brightness(.46) saturate(1.13)}
+#dance.on ~ .door-spill{opacity:1}
 .figure-shadow{
-  background:radial-gradient(ellipse at center,rgba(13,14,21,.62),rgba(13,14,21,.24) 40%,transparent 70%);
+  background:radial-gradient(ellipse at center,rgba(12,15,25,.64),rgba(12,15,25,.24) 45%,transparent 72%);
 }
 .vig{
   position:absolute;inset:0;z-index:44;pointer-events:none;
-  background:radial-gradient(ellipse at 46% 46%, transparent 50%, rgba(0,0,0,.34) 84%, rgba(0,0,0,.66) 100%);
+  background:radial-gradient(ellipse at 50% 43%,transparent 58%,rgba(3,6,16,.24) 91%,rgba(3,6,16,.4) 100%);
 }
 
 /* ── live surfaces warped into the drawing ─────────────────────────────── */
@@ -94,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, transparent 2px 5px);
 }
 
-#sL{background:#060b1c}
+#sL{background:#08142a}
 .reel{position:relative;width:100%;height:100%;font-family:var(--mono);color:#cfe0ff}
 .reel-head{padding:18px 20px 10px;font-size:19px;letter-spacing:.22em;color:#5f7ebb}
 .reel-track{position:absolute;inset:54px 0 0;overflow:hidden}
@@ -119,8 +100,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-left:16px solid var(--lamp);border-top:11px solid transparent;border-bottom:11px solid transparent;
 }
 .reel-fade{position:absolute;left:0;right:0;height:120px;pointer-events:none;z-index:3}
-.reel-fade.t{top:54px;background:linear-gradient(#060b1c,transparent)}
-.reel-fade.b{bottom:0;background:linear-gradient(transparent,#060b1c)}
+.reel-fade.t{top:54px;background:linear-gradient(#08142a,transparent)}
+.reel-fade.b{bottom:0;background:linear-gradient(transparent,#08142a)}
 
 #sR{background:#05091a}
 .play{position:relative;width:100%;height:100%}
@@ -141,7 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .deck{
   position:absolute;inset:0;z-index:8;
   background:
-    radial-gradient(120% 90% at 50% 0%, #2c42ff 0%, #1526e6 48%, #0d18bb 100%);
+    radial-gradient(120% 90% at 50% 0%, #3a55c4 0%, #233da5 47%, #192c78 100%);
   display:none;
 }
 #sR.empty .deck{display:block}
@@ -166,7 +147,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media (prefers-reduced-motion:reduce){ .osd .l3{animation:none} }
 
-.surface.win{background:linear-gradient(#070f24,#0d1833 62%,#131f3e)}
+.surface.win{background:radial-gradient(ellipse at 72% 86%,#2a4265 0%,#142c50 42%,#0b1834 75%,#080f25)}
 .surface.win i{position:absolute;width:3px;height:3px;border-radius:50%;background:#dce8ff;
   animation:twinkle ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.14}to{opacity:.9}}
@@ -293,7 +274,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .compose input:first-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
-  .stage,.reel-list,.layer.door,.lamp-falloff,.bulb-shade,.modal,.win95{transition:none}
+  .stage,.reel-list,.layer.door,.door-spill,.modal,.win95{transition:none}
   .surface.win i{animation:none}
   .boot{display:none}
 }

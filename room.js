@@ -45,6 +45,7 @@
     '-'
   ];
   const A = 'img/room2/';
+  const roomArt = slug => A + slug + '.webp?lighting=1';
   // WebKit needs HEVC to preserve video alpha. Check decoding support too,
   // since an embedded browser can report a Safari user agent.
   const ua = navigator.userAgent;
@@ -190,10 +191,16 @@
     if (!spec) return null;          // a slug that is no longer in the manifest
     const img = new Image();
     img.className = 'layer ' + (extra || '');
-    img.src = A + spec.slug + '.webp'; img.alt = '';
+    img.src = roomArt(spec.slug); img.alt = '';
     img.style.zIndex = ++z;
     stage.appendChild(img);
     return place(img, spec.x, spec.y, spec.w, spec.h);
+  }
+  function addLitLayer(spec, extra = '') {
+    return [
+      addLayer(spec, extra + ' lighting-on'),
+      addLayer({ ...spec, slug: spec.slug + '-off' }, extra + ' lighting-off')
+    ];
   }
   function addSurface(id, quad, w, h, cls) {
     const d = document.createElement('div');
@@ -218,6 +225,7 @@
     dance.innerHTML = `<img class="dance-still" src="${A}dance-first.webp" alt="">
       <video class="av" playsinline muted preload="auto" src="${clip('dance')}?v=2"></video>`;
 
+    addLightingLayer('door-spill', [374, 1858, 1080, 489]);
     const doorEl = addLayer(L.door, 'door sh');
 
     const win = addSurface('win', man.quads.window, 746, 445, 'win');
@@ -239,25 +247,23 @@
     addLayer(L.tower, 'sh');
     addLayer(L.bed, 'sh');
     addLayer(L.wallink);                 // the handwriting on the wall
-    addLayer(L.desk, 'sh');
-    ['deskbit','switch','whey'].forEach(s => addLayer(L[s], 'sh'));
+    addLitLayer(L.desk);
+    ['deskbit','switch'].forEach(s => addLayer(L[s], 'sh'));
+    addLitLayer(L.whey);
 
-    const mp = man.midiPos;
-    const midi = new Image();
-    midi.className = 'layer'; midi.alt = ''; midi.src = A + 'midi-default.webp';
-    midi.style.zIndex = ++z;
-    stage.appendChild(midi);
-    place(midi, mp.x, mp.y, mp.w, mp.h);
+    const midi = addLitLayer({ ...man.midiPos, slug: 'midi-default' });
 
-    ['keys','mouse','dish'].forEach(s => addLayer(L[s], 'sh'));
-    addLayer(L.lamp);
-    addLayer(L.headphones, 'sh');   // they hang ON the lamp, not behind it
-    buildDeskLighting();
+    addLitLayer(L.keys);
+    addLayer(L.mouse);
+    addLitLayer(L.dish);
+    addLightingLayer('bulb-bloom', [1908, 259, 211, 213]);
+    addLitLayer(L.lamp);
+    addLitLayer(L.headphones);
     const sL = addSurface('sL', man.quads.screenL, 310, 500, 'is-target');
     const sR = addSurface('sR', man.quads.screenR, 744, 494, 'is-target');
-    addLayer(L.monitors, 'monitor-frame');
-    addLightingLayer('figure-shadow', [2125, 1255, 265, 88]);
-    addLayer(L.superman, 'desk-figure');
+    addLitLayer(L.monitors);
+    addLightingLayer('figure-shadow', [2105, 1255, 260, 88]);
+    addLitLayer(L.superman);
     addLayer(L.backpack, 'sh');
 
     // The box: closed until someone opens it. The falling clip sits ABOVE
@@ -334,13 +340,6 @@
     return place(layer, ...rect);
   }
 
-  function buildDeskLighting() {
-    addLightingLayer('wall-spill', [1320, 520, 1600, 1160]);
-    addLightingLayer('table-light', [1690, 1155, 1580, 385]);
-    addLightingLayer('lamp-falloff', [1690, 1155, 1580, 385]);
-    addLightingLayer('bulb-shade', [1900, 265, 190, 205]);
-  }
-
   function buildLamp() {
     const toggle = addHotspot('button', 'Desk lamp', [1910, 278, 168, 190]);
     toggle.setAttribute('aria-pressed', 'true');
@@ -396,7 +395,7 @@
         place(el, x, top + (row.h - h) / 2 + dy, w, h);
         // The wall shows a copy already sitting in the room's light; the viewer
         // opens the painting as painted.
-        el.innerHTML = `<img src="${A}art/wall/${a.slug}.webp" alt="${esc(a.title)}" draggable="false">`;
+        el.innerHTML = `<img src="${roomArt('art/wall/' + a.slug)}" alt="${esc(a.title)}" draggable="false">`;
         el.setAttribute('aria-label', a.title);
         el.addEventListener('click', () => openPhoto({ src: A + 'art/' + a.slug + '.webp',
                                                        cap: a.title + ' — ' + a.kind }));
@@ -706,7 +705,7 @@
       </button>`).join('');
     const art = (M.art || []).map(a => `
       <button class="cell art" data-art="${a.slug}">
-        <span class="thumb"><img src="${A}art/wall/${a.slug}.webp" alt="" loading="lazy"></span>
+        <span class="thumb"><img src="${roomArt('art/wall/' + a.slug)}" alt="" loading="lazy"></span>
         <span class="cap"><b>${esc(a.title)}</b><i>${esc(a.kind)}</i></span>
       </button>`).join('');
     openModal('[all]', 'All Work',
@@ -747,16 +746,20 @@
     o.connect(g); o2.connect(g); g.connect(AC.destination);
     o.start(t); o2.start(t); o.stop(t+1.6); o2.stop(t+1.6);
   }
-  function buildMidi(img, man) {
+  function buildMidi(images, man) {
     const hit = document.createElement('div');
     hit.className = 'midihit';
     hit.style.cssText = `position:absolute;inset:0;z-index:${++z};pointer-events:none`;
     stage.appendChild(hit);
     let reset;
+    const suffixes = ['', '-off'];
     const sprites = new Map(man.keyOrder.map(note => {
-      const sprite = new Image();
-      sprite.src = A + 'midi-' + note.toLowerCase() + '.webp';
-      return [note, sprite];
+      const pair = suffixes.map(suffix => {
+        const sprite = new Image();
+        sprite.src = roomArt('midi-' + note.toLowerCase() + suffix);
+        return sprite;
+      });
+      return [note, pair];
     }));
     const keys = man.keyOrder.filter(note => man.keys[note]);
     const centers = keys.map(note => man.keys[note][0] + man.keys[note][2] / 2);
@@ -770,10 +773,13 @@
       place(b, left, y, right - left, height);
       const hitKey = () => {
         tone(note);
-        const sprite = sprites.get(note);
-        if (sprite.complete && sprite.naturalWidth) img.src = sprite.src;
+        sprites.get(note).forEach((sprite, i) => {
+          if (sprite.complete && sprite.naturalWidth) images[i].src = sprite.src;
+        });
         clearTimeout(reset);
-        reset = setTimeout(() => { img.src = A + 'midi-default.webp'; }, 190);
+        reset = setTimeout(() => {
+          images.forEach((img, i) => { img.src = roomArt('midi-default' + suffixes[i]); });
+        }, 190);
       };
       b.addEventListener('click', hitKey);
       hit.appendChild(b);
