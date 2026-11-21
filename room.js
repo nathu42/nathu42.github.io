@@ -45,12 +45,13 @@
     '-'
   ];
   const A = 'img/room2/';
-  /* Safari decodes VP9 but ignores WebM's alpha channel, so with <source>
-     fallbacks it picks the .webm and paints the cut-out on a black card. It is
-     also the only engine that supports HEVC-with-alpha, so the file is chosen
-     here rather than left to source order. */
-  const WEBKIT = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-  const clip = name => 'media/room/' + name + (WEBKIT ? '.mp4' : '.webm');
+  // WebKit needs HEVC to preserve video alpha. Check decoding support too,
+  // since an embedded browser can report a Safari user agent.
+  const ua = navigator.userAgent;
+  const webKitVideo = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Safari/i.test(ua) && !/Chrome|Chromium|Android|Edg/i.test(ua));
+  const hevcAlpha = webKitVideo && document.createElement('video').canPlayType('video/mp4; codecs="hvc1"');
+  const clip = name => 'media/room/' + name + (hevcAlpha ? '.mp4' : '.webm');
   const VHS = '<div class="vhs" aria-hidden="true"></div>';
 
   const view = $('.view'), stage = $('.stage');
@@ -136,23 +137,36 @@
   addEventListener('resize', () => fit(true));
 
   (function pan(){
-    let start = null;
+    let start = null, suppressClick = false;
     view.addEventListener('pointerdown', e => {
-      if (start || e.button !== 0 || e.target.closest('button, a, .is-target')) return;
-      // Stop an in-flight keyboard jump at the visible position before dragging.
-      const matrix = getComputedStyle(stage).transform;
-      if (matrix !== 'none') panX = new DOMMatrixReadOnly(matrix).m41 - panHome;
-      start = { id: e.pointerId, x: e.clientX, base: panX };
-      stage.classList.add('snap');
-      positionStage();
-      view.setPointerCapture(e.pointerId);
-    });
+      if (start || e.button !== 0 || !panMax) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
+      suppressClick = false;
+    }, true);
     view.addEventListener('pointermove', e => {
       if (start?.id !== e.pointerId) return;
-      panX = Math.max(-panMax, Math.min(panMax, start.base + e.clientX - start.x));
+      const dx = e.clientX - start.x;
+      if (!start.dragging) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < 1.2 * Math.abs(e.clientY - start.y)) return;
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(stage).transform);
+        start.base = matrix.m41 - panHome;
+        start.dragging = suppressClick = true;
+        stage.classList.add('snap');
+        view.setPointerCapture(e.pointerId);
+      }
+      e.stopPropagation();
+      panX = Math.max(-panMax, Math.min(panMax, start.base + dx));
       if (!frame) frame = requestAnimationFrame(() => { frame = 0; positionStage(); });
-    });
-    view.addEventListener('lostpointercapture', () => { start = null; });
+    }, true);
+    const end = e => { if (start?.id === e.pointerId) start = null; };
+    addEventListener('pointerup', end, true);
+    addEventListener('pointercancel', end, true);
+    view.addEventListener('click', e => {
+      if (!suppressClick || !e.detail) return;
+      suppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
     view.addEventListener('focusin', e => {
       if (!e.target.matches(':focus-visible') || !panMax) return;
       const r = e.target.getBoundingClientRect();
@@ -728,8 +742,7 @@
         clearTimeout(reset);
         reset = setTimeout(() => { img.src = A + 'midi-default.webp'; }, 190);
       };
-      b.addEventListener('pointerdown', hitKey);
-      b.addEventListener('click', e => { if (!e.detail) hitKey(); });
+      b.addEventListener('click', hitKey);
       hit.appendChild(b);
     });
   }
