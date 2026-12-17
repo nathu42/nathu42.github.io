@@ -3,10 +3,6 @@
    Dark cinematic theme + motion system. No build step, no framework.
    ========================================================================== */
 
-/* Cross-document view transitions: makes page→page navigation cross-fade.
-   Progressive enhancement — browsers without support just navigate normally. */
-@view-transition { navigation: auto; }
-
 :root {
   /* Surfaces */
   --bg:        #0b0a08;
@@ -942,3 +938,22 @@ body.light .cap::before { background: var(--bg-3); }
 .film-media,.card-media,.shot,.plate figure{position:relative;z-index:60}
 /* The nav sits above the tube so the vignette does not eat the menu. */
 .nav-bar,.nav-panel,.prog{z-index:700}
+
+.wrap.page-hd{padding-inline:var(--gut)}
+.production-case .feature-row{padding-block:clamp(25px,3vw,44px)}
+.production-case .film-credits{font-size:.75rem}
+.production-case .feature-row h2{font-size:clamp(28px,3vw,42px);margin:10px 0}
+.call-sheet{background:repeating-linear-gradient(0deg,transparent 0 3px,#ffbb7c26 3px 4px),#f2794c;color:#191722;padding:6%;font:500 clamp(10px,1vw,15px) var(--mono);transform:rotate(1.2deg)}
+.call-sheet div,.call-sheet strong{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.call-sheet strong{border-block:2px solid;margin:14px 0;padding:12% 0;font:800 clamp(28px,4vw,64px)/1 var(--display)}
+.call-sheet em{font-style:normal;letter-spacing:-.1em;font-size:2em}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:44px 0;border-block:1px solid var(--line)}
+.timeline small{font:500 11px var(--mono);color:var(--accent)}
+.timeline h2{font:700 23px var(--display);margin:15px 0}
+.timeline p{font-size:15px;color:var(--muted)}
+#tools{scroll-margin-top:100px}
+@media(max-width:880px){.timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.timeline{grid-template-columns:1fr}.production-case .btn{margin-block:5px}}
+
+.films .film{min-width:0}
+@media(max-width:720px){.film .film-credits{grid-template-columns:1fr}.film .film-credits dt{white-space:normal}}

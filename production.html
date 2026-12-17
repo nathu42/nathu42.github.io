@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Space+Grotesk:wght@400;500&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -30,14 +30,14 @@
 <div class="prog" aria-hidden="true"></div>
 
 <nav class="nav-bar">
-  <a class="brand" href="list.html" data-magnetic=".2">Nathaniel</a>
+  <a class="brand" href="index.html" data-magnetic=".2">Nathaniel</a>
   <ul class="nav-links">
     <li><a class="on" aria-current="page" href="production.html">Production</a></li>
     <li><a href="video.html">Film</a></li>
     <li><a href="motion.html">Motion &amp; VFX</a></li>
     <li><a href="art.html">Illustration</a></li>
     <li><a href="dev.html">Development</a></li>
-    <li><a href="list.html">About</a></li>
+    <li><a href="index.html#about">About</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navpanel"><span></span><span></span><span></span></button>
 </nav>
@@ -49,7 +49,7 @@
     <li><a href="motion.html">Motion &amp; VFX</a></li>
     <li><a href="art.html">Illustration</a></li>
     <li><a href="dev.html">Development</a></li>
-    <li><a href="list.html">About</a></li>
+    <li><a href="index.html#about">About</a></li>
     <li><a href="mailto:nathanielcoop3.14159@gmail.com">Contact</a></li>
   </ul>
   <div class="nav-panel-foot">
@@ -58,7 +58,7 @@
   </div>
 </div>
 
-<main id="main">
+<main id="main" class="production-case">
   <header class="wrap page-hd">
     <div class="kicker accent">Production</div>
     <h1 class="page-ttl"><span lang="zh-Hant">《播客死透》</span> EP12</h1>
@@ -70,7 +70,7 @@
         <div>
           <div class="kicker accent">STR Network</div>
           <h2><span lang="zh-Hant">太宰治</span></h2>
-          <p>My first credited production assignment. I coordinated this podcast episode from crew booking and shoot logistics through post-production delivery and expense closeout.</p>
+          <p>A guest in character as Osamu Dazai. A camera crew, a makeup team and one shoot date. I coordinated the production from the first bookings through final delivery.</p>
           <dl class="film-credits">
             <dt>Role</dt><dd>Production coordination</dd>
             <dt>On-set date</dt><dd><time datetime="2026-12-07">Dec 7, 2026</time></dd>
@@ -79,24 +79,26 @@
           <a class="btn" href="https://youtu.be/d4UcdBq8uIA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
 
-        <figure>
-          <figcaption class="kicker">Credit in the YouTube description</figcaption>
-          <img src="img/production/podcast-ep12-credit.webp" alt="執行製作｜胡皓承"
-               lang="zh-Hant" width="250" height="45" style="max-width:100%;height:auto;margin-top:12px">
+        <figure class="call-sheet">
+          <div>STR NETWORK <span>07 DEC 2026</span></div>
+          <strong><span lang="zh-Hant">播客死透</span> <em>12</em></strong>
+          <div>PRODUCTION <span>TAIWAN · 2026</span></div>
         </figure>
       </div>
-
-      <section class="feature-row" aria-labelledby="responsibilities">
-        <div>
-          <h2 id="responsibilities">My responsibilities</h2>
-          <ul>
-            <li>Booked the camera and hair-and-makeup teams, confirmed availability, and prepared the production budget.</li>
-            <li>Managed the shoot schedule, crew logistics, equipment rental, transport, and meals.</li>
-            <li>Coordinated post-production with the editor and managed review and final delivery.</li>
-            <li>Collected receipts, reconciled expenses, and handled crew payments and project closeout.</li>
-          </ul>
-        </div>
+      <section class="timeline" aria-label="My responsibilities">
+        <article><small>01 / PRE-PRODUCTION</small><h2>Book the crew</h2><p>I confirmed the camera and makeup teams, coordinated the schedule and prepared the production budget.</p></article>
+        <article><small>02 / ON SET</small><h2>Run the day</h2><p>On December 7, I managed call times, equipment rental, transport and meals so the shoot could stay on schedule.</p></article>
+        <article><small>03 / POST</small><h2>Get the cut in</h2><p>I coordinated the edit schedule with the editor and managed review and delivery.</p></article>
+        <article><small>04 / CLOSEOUT</small><h2>Wrap the project</h2><p>I collected receipts, reconciled expenses and handled crew payments. The episode went live on December 17.</p></article>
       </section>
+      <div class="feature-row">
+        <figure>
+          <figcaption class="kicker">My first production credit · YouTube description</figcaption>
+          <img src="img/production/podcast-ep12-credit.webp" alt="執行製作｜胡皓承"
+               lang="zh-Hant" width="250" height="45" style="max-width:100%;height:auto;margin-top:14px">
+        </figure>
+        <div><a class="btn" href="index.html#work">← Selected work</a> &nbsp; <a class="btn" href="mailto:nathanielcoop3.14159@gmail.com">Contact ↗</a></div>
+      </div>
     </article>
   </div>
 </main>

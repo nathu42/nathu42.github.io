@@ -24,3 +24,15 @@ The room uses pre-rendered light states to keep panning and video playback light
 1. With `psd-tools` available in Python, run `python3 tools/extract-room-layers.py /path/to/room.psd /tmp/room-layers`.
 2. With `sharp` available to Node, run `node tools/render-room-light.cjs /tmp/room-layers /tmp/room-render`.
 3. Copy the generated WebP files into `img/room2/`, keeping the `art/wall/` path for the wall previews.
+
+## Studio controls and project data
+
+The room starts with the original layered illustration. Use Work for the selected projects and archive, Lab for the pendulum and studies, B for the contour drawing, and G to pick up and throw loose objects. Both modes are opt-in. Playing a tape only changes the monitor. The window follows Taipei time unless a visitor chooses a lighting preset. The guide opens with the question mark.
+
+- `projects.js` groups the work by role, project and available cuts. The first six cases are featured. The original monitor tape list is in `room.js`.
+- `studio.js` handles the gallery, player, audio, camera controls, lab and optional physics. `studio.css` holds lighting and responsive layouts.
+- `production.html` links to the original YouTube upload. Keep unreleased work, crew contact details and financial records out of this folder.
+- The 26-second showreel has separate desktop and mobile encodes and a still poster. The inline preview respects reduced motion and data saving.
+- Direct entrances are `index.html#work`, `#about`, `#lab` and `#contact`.
+
+When changing the room, check touch panning, keyboard and mouse, portrait and landscape. Check the rightmost drawings, watch all tapes, compare the lighter plate, open and reverse the door, throw a prop, return to Room and verify the object is back in place. Check the public guestbook with a read only. Use a mock for any write test.

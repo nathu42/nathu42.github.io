@@ -12,7 +12,9 @@
   const smallScreen = matchMedia('(max-width: 820px)');
   const INSTAGRAM = 'https://www.instagram.com/';
 
+  let studio, focusPoint = null, zoom = 1;
   const WORKS = [
+    ['Showreel 2026', 'showreel', true],
     ['綠燈俠戒指爛透了', 'greenlantern', true, 'DdtWbNGy8lB'],
     ['鞋鬼法蘭克', 'frank', true, 'DczIhWTTBtP'],
     ['Peeta 葛格片頭', 'peeta-intro', true],
@@ -26,8 +28,8 @@
     ['Alfred App | Features', 'alfred-features'],
     ['Alfred App | Notifications', 'alfred-notify']
   ].map(([t, file, mobile, reel], i) => ({
-    n: String(i + 1).padStart(2, '0'),
-    t,
+    n: String(i).padStart(2, '0'),
+    t, file,
     src: 'media/' + file + '.mp4',
     m: mobile ? 'media/mobile/' + file + '.mp4' : null,
     p: 'posters/' + file + '.jpg',
@@ -113,21 +115,34 @@
   let panX = 0, panMax = 0, panHome = 0, frame = 0;
   function positionStage() {
     const x = Math.max(-panMax, Math.min(panMax, panX));
-    stage.style.transform = `translateX(${panHome + x}px)`;
+    const y = focusPoint ? Math.min(0, Math.max(view.clientHeight-H*U, view.clientHeight*.46-focusPoint[1]*U)) : 0;
+    view.classList.toggle('east',panHome+x+3320*U < view.clientWidth-12);
+    stage.style.transform = `translate(${panHome + x}px,${y}px)`;
   }
   function fit(snap) {
     const vw = view.clientWidth, vh = view.clientHeight;
     if (!vw || !vh) return;
     // One unit per viewport: the room always fills the height exactly, so the
     // stage is about 1700x830 rather than 4892x2360 and nothing is scaled.
-    const u = vh / H;
+    const u = vh / H * zoom;
     if (Math.abs(u - U) > 0.0005) { U = u; if (M) layout(); }
     panMax = Math.max(0, (W * U - vw) / 2);
     panX = Math.max(-panMax, Math.min(panMax, panX));
     panHome = (vw - W * U) / 2;
+    if(focusPoint) panX = Math.max(-panMax,Math.min(panMax,(W/2-focusPoint[0])*U));
+    stage.style.setProperty('--unit', U+'px');
     stage.classList.toggle('snap', snap || reduced);
     positionStage();
     view.classList.toggle('pannable', panMax > 8);
+  }
+  function camera(point) {
+    focusPoint = point;
+    zoom = point ? Math.min(2.5, Math.max(1.05, Math.min(view.clientWidth/point[2], view.clientHeight/point[3])/(view.clientHeight/H))) : 1;
+    panX = 0;
+    stage.classList.toggle('close-up',!!point);
+    $('.focus-tools').hidden = !point;
+    $('.focus-tools').classList.toggle('screen-tools', point?.[0] === 2707);
+    fit(false);
   }
   function panTo(x) {
     panX = Math.max(-panMax, Math.min(panMax, x));
@@ -135,13 +150,14 @@
     positionStage();
   }
   function centerAt(x) { panTo((W / 2 - x) * U); }
-  addEventListener('resize', () => fit(true));
+  addEventListener('resize', () => focusPoint ? camera(focusPoint) : fit(true));
 
   (function pan(){
-    let start = null, suppressClick = false;
+    let start = null, suppressClick = false, speed = 0;
     view.addEventListener('pointerdown', e => {
+      if (e.target.closest('.drifter'))return;
       if (start || e.button !== 0 || !panMax) return;
-      start = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
+      speed = 0; start = { last:e.clientX, time:e.timeStamp, id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
       suppressClick = false;
     }, true);
     view.addEventListener('pointermove', e => {
@@ -155,11 +171,17 @@
         stage.classList.add('snap');
         view.setPointerCapture(e.pointerId);
       }
+      speed = (e.clientX-start.last) / Math.max(8,e.timeStamp-start.time);
+      start.last=e.clientX; start.time=e.timeStamp;
       e.stopPropagation();
       panX = Math.max(-panMax, Math.min(panMax, start.base + dx));
       if (!frame) frame = requestAnimationFrame(() => { frame = 0; positionStage(); });
     }, true);
-    const end = e => { if (start?.id === e.pointerId) start = null; };
+    const end = e => {
+      if (start?.id !== e.pointerId) return;
+      if (start.dragging && !reduced && e.timeStamp-start.time<90 && Math.abs(speed)>.18) panTo(panX + Math.max(-240,Math.min(240,speed*140)));
+      start=null;
+    };
     addEventListener('pointerup', end, true);
     addEventListener('pointercancel', end, true);
     view.addEventListener('click', e => {
@@ -191,6 +213,14 @@
     if (!spec) return null;          // a slug that is no longer in the manifest
     const img = new Image();
     img.className = 'layer ' + (extra || '');
+    img.fetchPriority = ['room','desk','monitors','lamp','door','keys'].includes(spec.slug)?'high':spec.slug.endsWith('-off')?'low':'auto';
+    img.dataset.layer=spec.slug;
+    img.addEventListener('error',()=>{
+      img.style.opacity='0';
+      let n=Number(img.dataset.attempt||0);
+      if(n<2)setTimeout(()=>{img.dataset.attempt=String(n+1);img.src=roomArt(spec.slug)+'&retry='+(n+1)},220*(n+1));
+    });
+    img.onload=()=>{img.style.opacity=''};
     img.src = roomArt(spec.slug); img.alt = '';
     img.style.zIndex = ++z;
     stage.appendChild(img);
@@ -219,6 +249,8 @@
     M = man; [W,H] = man.canvas;
     const L = Object.fromEntries(man.layers.map(l => [l.slug, l]));
     addLayer(L.room);
+    addLightingLayer('wall-grade', [0,0,W,H]);
+    addLightingLayer('window-cast', [1130,498,2210,1600]);
 
     const dance = addSurface('dance', [[417,220],[1385,220],[1385,1860],[417,1860]],
                              968, 1640, 'clipvid');
@@ -247,7 +279,10 @@
     addLayer(L.tower, 'sh');
     addLayer(L.bed, 'sh');
     addLayer(L.wallink);                 // the handwriting on the wall
+    addLightingLayer('lamp-bounce', [1190,142,1620,1580]);
+    addLightingLayer('desk-shadow', [1410,1730,2090,625]);
     addLitLayer(L.desk);
+    addLightingLayer('pool', [1610,1182,1640,313]);
     ['deskbit','switch'].forEach(s => addLayer(L[s], 'sh'));
     addLitLayer(L.whey);
 
@@ -264,6 +299,8 @@
     addLitLayer(L.monitors);
     addLightingLayer('figure-shadow', [2105, 1255, 260, 88]);
     addLitLayer(L.superman);
+    addLightingLayer('screen-spill',[1940,1040,1510,455]);
+    addLightingLayer('key-light',[1710,846,761,627]);
     addLayer(L.backpack, 'sh');
 
     // The box: closed until someone opens it. The falling clip sits ABOVE
@@ -301,6 +338,11 @@
     buildMidi(midi, man);
     buildDoor(doorEl, dance, man);
     buildBox(boxOpen, boxClosed, jump);
+    studio = buildStudio({stage,view,man,L,WORKS,addHotspot,addLightingLayer,place,layout,camera,centerAt,
+      getFocus:()=>focusPoint, openModal,closeModal,openPhoto,openArt,openComments, modal, BIO, reduced,
+      play:(i,stay)=>playWork(i,stay), onClose:fn=>{onModalClose=fn;}, scale:()=>U,
+      current:()=>selected, muted:()=>snd.getAttribute('aria-pressed')!=='true'});
+    studio.init(); studio.notes(board);
     layout();
     fit(true);
     $('.works').hidden = false;
@@ -346,7 +388,7 @@
     toggle.addEventListener('click', () => {
       const off = toggle.getAttribute('aria-pressed') === 'true';
       toggle.setAttribute('aria-pressed', String(!off));
-      stage.classList.toggle('lamp-off', off);
+      stage.classList.toggle('lamp-off', off); studio?.sound('switch',-.25);
     });
   }
 
@@ -397,7 +439,7 @@
         // opens the painting as painted.
         el.innerHTML = `<img src="${roomArt('art/wall/' + a.slug)}" alt="${esc(a.title)}" draggable="false">`;
         el.setAttribute('aria-label', a.title);
-        el.addEventListener('click', () => openArt(a));
+        el.addEventListener('click', () => {studio?.sound('paper',.7);openArt(a)});
         wall.appendChild(el);
         x += w + gap;
       });
@@ -414,6 +456,7 @@
     let transition = 0;
 
     const setOpen = on => {
+      studio?.sound('door', -0.8);
       open = on;
       const cycle = ++transition;
       const alreadyVisible = dance.classList.contains('on');
@@ -466,13 +509,13 @@
     };
     hot.setAttribute('aria-expanded', 'false');
     hot.addEventListener('click', () => {
-      if (timer) { shut(); return; }
+      studio?.sound('paper',.8); if (timer) { shut(); return; }
       boxClosed.classList.remove('on');
       boxOpen.classList.add('on');
       hot.setAttribute('aria-expanded', 'true');
       jump.classList.add('on');
-      timer = setTimeout(shut, 2600);
-      v.currentTime = 0;
+      timer = setTimeout(shut, 8000);
+      if(v.readyState)v.currentTime=0;
       v.play().catch(() => {});
     });
     v.addEventListener('playing', () => { if (timer) jump.classList.add('playing'); });
@@ -495,6 +538,7 @@
     el.innerHTML = '<div class="note-in"></div>';
     const render = () => {
       const msgs = board;
+      studio?.notes(msgs);
       $('.note-in', el).innerHTML = '<p class="note-h">Guestbook</p>' +
         (msgs.length ? msgs.slice(-8).map(m => `<p><b>${esc(m.who||'Anonymous')}</b> ${esc(m.text)}</p>`).join('')
                      : '<p class="note-e">No entries yet</p>');
@@ -524,8 +568,8 @@
       <video playsinline loop preload="none" muted></video>
       <p class="media-status" role="status" hidden></p>
       <div class="deck"><div class="osd">
-        <p class="l1">■ NO MEDIA</p><p class="l2">VHS &nbsp;SP&nbsp; CH&minus;01</p>
-        <p class="l3">▶ Select a tape on the left</p><p class="ctr">0:00:00</p></div></div>
+        <p class="l1">▶ SHOWREEL</p><p class="l2">NATHANIEL HU &nbsp; / &nbsp; 2026</p>
+        <p class="l3">Tap to play &nbsp; ↗</p><p class="ctr">0:00:00</p></div></div>
       <a class="store" href="https://apps.apple.com/tw/app/alfred/id6762342807"
          target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
@@ -542,7 +586,8 @@
       bars.innerHTML = Array.from({length: VOLS}, (_,i) =>
         `<span class="${i < vol ? 'on':''}" style="height:${8+i*4}px"></span>`).join('');
       video.muted = vol === 0;
-      video.volume = vol / VOLS;
+      video.volume = vol / VOLS; studio?.audio(vol>0);
+      if(vol===0&&AC?.state==='running')AC.suspend().catch(()=>{});
       $('.sound').setAttribute('aria-pressed', String(vol > 0));
     };
     $('.vol', sR).addEventListener('click', e => {
@@ -593,7 +638,9 @@
       else ig.removeAttribute('href');
       if (!play) return;
 
-      video.loop = !w.alfred;
+      selected=idx;
+      studio?.selectTape(w.file);
+      video.loop = !w.alfred && idx!==0;
       video.poster = w.p;
       const want = smallScreen.matches && w.m ? w.m : w.src;
       if (!video.src.endsWith(want) || video.error) video.src = want;
@@ -653,27 +700,28 @@
     });
     sL.addEventListener('lostpointercapture', () => { y0 = null; });
     video.addEventListener('ended', () => {
+      if(idx===0) {select(0,false);studio?.selectTape('');}
       if (WORKS[idx].alfred) sR.classList.add('ended');
     });
     select(0, false);
-    playWork = i => {
+    playWork = (i,stay=false) => {
       select(i, true);
       const [x, , width] = bboxOf(M.quads.screenR);
-      centerAt(x + width / 2);
+      if (!focusPoint && !stay) centerAt(x + width / 2);
     };
     setRoomMuted = muted => {
       vol = muted ? 0 : 3;
       paintVol();
     };
     const visibility = new IntersectionObserver(([entry]) => {
-      if (!video.src || video.ended) return;
+      if (!video.src || video.ended || modal.classList.contains('open')) return;
       if (entry.isIntersecting) video.play().catch(() => {});
       else if (!modal.classList.contains('video-modal') && !fsOn()) video.pause();
     }, { root: view, threshold: .08 });
     visibility.observe(sR);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) video.pause();
-      else if (video.src && !video.ended) {
+      else if (video.src && !video.ended && !modal.classList.contains('open')) {
         const r = sR.getBoundingClientRect();
         if (r.right > 0 && r.left < innerWidth) video.play().catch(() => {});
       }
@@ -682,7 +730,7 @@
     const clock = () => {
       const d = new Date();
       $$('[data-clock]').forEach(e =>
-        e.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'));
+        e.textContent = d.toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'}));
     };
     clock(); setInterval(clock, 10000);
     const ctr = $('.ctr', sR);
@@ -696,36 +744,8 @@
   /* ---- everything, at once ----------------------------------------------
      The reel is a deck: one tape at a time. This is the contact sheet. */
   let playWork = null, setRoomMuted = null;
-  function openGrid() {
-    const films = WORKS.map((w, i) => `
-      <button class="cell film" data-i="${i}">
-        <span class="thumb"><img src="${w.p}" alt="" loading="lazy"></span>
-        <span class="cap"><b>${esc(w.t)}</b><i>${w.n}</i></span>
-      </button>`).join('');
-    const art = (M.art || []).map(a => `
-      <button class="cell art" data-art="${a.slug}">
-        <span class="thumb"><img src="${roomArt('art/wall/' + a.slug)}" alt="" loading="lazy"></span>
-        <span class="cap"><b>${esc(a.title)}</b><i>${esc(a.kind)}</i></span>
-      </button>`).join('');
-    openModal('[all]', 'All Work',
-      `<div class="grid-h">Production</div>
-       <a class="index-link" href="production.html"><span lang="zh-Hant">播客死透</span>&nbsp;EP12 ↗</a>
-       <div class="grid-h">Video</div><div class="grid">${films}</div>
-       <div class="grid-h">Illustration</div><div class="grid">${art}</div>`,
-      '<a class="index-link" href="list.html">Work Index ↗</a>');
-    $('.body', modal).addEventListener('click', e => {
-      const c = e.target.closest('.cell');
-      if (!c) return;
-      if (c.dataset.art) {
-        const a = M.art.find(x => x.slug === c.dataset.art);
-        openArt(a);
-      } else {
-        closeModal();
-        if (playWork) playWork(+c.dataset.i);
-      }
-    });
-  }
-
+  let selected=0;
+  function openGrid() {studio?.gallery();}
   /* ---- the MIDI keyboard ------------------------------------------------
      Hit zones are not guessed: each pressed sprite was diffed against the
      resting one, so every zone is the key exactly as it was drawn. */
@@ -754,14 +774,17 @@
     stage.appendChild(hit);
     let reset;
     const suffixes = ['', '-off'];
-    const sprites = new Map(man.keyOrder.map(note => {
+    const sprites = new Map();
+    function loadKey(note) {
+      if(sprites.has(note))return sprites.get(note);
       const pair = suffixes.map(suffix => {
         const sprite = new Image();
         sprite.src = roomArt('midi-' + note.toLowerCase() + suffix);
         return sprite;
       });
-      return [note, pair];
-    }));
+      sprites.set(note,pair);
+      return pair;
+    }
     const keys = man.keyOrder.filter(note => man.keys[note]);
     const centers = keys.map(note => man.keys[note][0] + man.keys[note][2] / 2);
     keys.forEach((note, i) => {
@@ -772,10 +795,11 @@
       b.className = 'key'; b.setAttribute('aria-label', note);
       b.style.position = 'absolute';
       place(b, left, y, right - left, height);
+      b.addEventListener('pointerenter',()=>loadKey(note),{once:true});
       const hitKey = () => {
-        tone(note);
-        sprites.get(note).forEach((sprite, i) => {
-          if (sprite.complete && sprite.naturalWidth) images[i].src = sprite.src;
+        if (studio?.key(note)) tone(note);
+        loadKey(note).forEach((sprite, i) => {
+          images[i].src = sprite.src;
         });
         clearTimeout(reset);
         reset = setTimeout(() => {
@@ -794,7 +818,12 @@
   const closeButton = $('.modal .x');
   let modalOpener = null, onModalClose = null;
   function openModal(tty, title, html, foot) {
-    if (!modal.classList.contains('open')) modalOpener = document.activeElement;
+    if (onModalClose) { onModalClose(); onModalClose=null; }
+    if (!modal.classList.contains('open')) {
+      modalOpener = document.activeElement;
+      studio?.suspend(true);
+    }
+    modal.className='modal';
     mTTY.textContent = tty; mTitle.textContent = title;
     mBody.innerHTML = html; mFoot.innerHTML = foot || '';
     mBody.scrollTop = 0;
@@ -805,6 +834,7 @@
     view.inert = chrome.inert = true;
   }
   function closeModal() {
+    if(!modal.classList.contains('open'))return;
     if (onModalClose) onModalClose();
     onModalClose = null;
     modal.classList.remove('open', 'video-modal', 'bio-modal', 'art-modal');
@@ -812,12 +842,15 @@
     (modalOpener === document.body ? $('.works') : modalOpener)?.focus({ preventScroll: true });
     modal.inert = true;
     modal.setAttribute('aria-hidden','true');
+    mBody.replaceChildren();mFoot.replaceChildren();
+    studio?.suspend(false);
   }
   $('.modal .x').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (modal.classList.contains('open')) closeModal();
+    if(fsOn())return;
+    if (modal.classList.contains('open')) closeModal(); else studio?.reset();
   });
   // Full size, because the point of a drawing is the drawing.
   function openArt(art) {
@@ -827,7 +860,7 @@
   function openPhoto(p) {
     const photo = `<div class="shot"><img src="${p.src}" alt="${esc(p.cap)}"></div>`;
     const bio = p.bio ? `<ul class="bio" aria-label="Bio">${p.bio.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : '';
-    openModal('[img]', p.cap, bio ? `<div class="portrait">${photo}${bio}</div>` : photo);
+    openModal('[img]', p.cap, bio ? `<div class="portrait">${photo}${bio}</div><h3 class="motto">Studying physics. Making things up.</h3><p class="intro">I'm Nathaniel Hu, a filmmaker and developer in Taipei. I draw, direct, edit and build tools. Sometimes all on the same project.</p>` : photo, bio ? '<button class="index-link" data-act="gallery">Selected work →</button><button class="index-link" data-act="contact">Contact ↗</button>' : '');
     modal.classList.toggle('bio-modal', !!bio);
     modal.classList.toggle('art-modal', !bio);
   }
@@ -870,7 +903,7 @@
       log.innerHTML = board.length
         ? board.slice(-60).map(m => `<div class="line"><span class="who">${esc(m.who || 'Anonymous')}</span>` +
             `<span class="txt">${esc(m.text)}</span></div>`).join('')
-        : '<div class="empty">&gt; No entries yet。</div>';
+        : '<div class="empty">&gt; No entries yet.</div>';
       log.scrollTop = log.scrollHeight;
       const w = $('.note-warn', modal);
       if (w) w.textContent = note || '';
@@ -925,14 +958,14 @@
       if (fsOn()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       else await enterFullscreen.call(root);
     } catch {
-      fsBtn.textContent = 'Fullscreen unavailable';
+      studio?.hint('Use your browser’s fullscreen control.');
     }
   });
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev =>
     document.addEventListener(ev, () => {
       const roomFullscreen = (document.fullscreenElement || document.webkitFullscreenElement) === root;
       fsBtn.setAttribute('aria-pressed', String(roomFullscreen));
-      fsBtn.textContent = roomFullscreen ? 'Exit fullscreen' : 'Fullscreen';
+      fsBtn.title = roomFullscreen ? 'Exit fullscreen' : 'Fullscreen';
       requestAnimationFrame(() => fit(true));
     }));
   const snd = $('.sound');

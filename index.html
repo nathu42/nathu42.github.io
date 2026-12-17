@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nathaniel Hu</title>
-<meta name="description" content="Nathaniel Hu — Motion design, app development, video editing, and illustration in an interactive room.">
+<meta name="description" content="Nathaniel Hu — Too many interests. One room. Films, production, motion design, illustration and apps by Nathaniel Hu.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nathaniel Hu">
 <meta property="og:title" content="Nathaniel Hu">
-<meta property="og:description" content="Motion design, app development, video editing, and illustration. Based in Taipei.">
+<meta property="og:description" content="Too many interests. One room. An interactive studio in Taipei.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="preload" as="image" href="img/room2/dance-first.webp">
-<link rel="stylesheet" href="room.css?v=5">
+<link rel="stylesheet" href="room.css?v=8">
+<link rel="stylesheet" href="studio.css?v=1">
 </head>
 <body>
 
@@ -33,11 +34,22 @@
 </div>
 
 <nav class="room-controls" aria-label="Room controls">
-  <button class="works" hidden>All Work</button>
-  <div>
-    <button class="full" aria-pressed="false">Fullscreen</button>
-    <button class="sound" aria-pressed="false">Sound</button>
+  <button class="signature" data-act="about"><strong>Nathaniel Hu</strong><span>Too many interests. One room.</span></button>
+  <div class="utilities">
+    <button class="time" data-act="time" title="Change the light in Taipei"><span>TPE</span> <time></time></button>
+    <button class="sound" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path class="strike" d="M2 22 22 2"/></svg></button>
+    <button class="full" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
   </div>
+  <button class="watch" data-act="watch"><i>▶</i> Showreel <small>00:26</small></button>
+  <div class="dock">
+    <button data-act="home">Room</button><button class="works" aria-label="All Work">Work</button>
+    <button data-act="lab">Lab</button><button data-act="about">About</button><button data-act="contact">Contact</button>
+  </div>
+  <div class="tools"><button aria-label="Toggle zero gravity" data-act="gravity" aria-pressed="false" title="Toggle zero gravity">G</button><button data-act="break" aria-pressed="false"><kbd>B</kbd> Breakdown</button>
+    <button data-act="help" aria-label="Room guide">?</button></div>
+  <div class="focus-tools" hidden><button data-act="home">← Room</button><button data-act="prev">←</button><button data-act="next">→</button><button data-act="enlarge">Watch ↗</button></div>
+  <div class="directions"><button data-act="left" aria-label="Look left">‹</button><button data-act="right" aria-label="Look right">›</button></div>
+  <output class="toast" aria-live="polite"></output>
 </nav>
 <div class="room-error" hidden>
   <p>The room is temporarily unavailable.</p>
@@ -52,7 +64,9 @@
   </div>
 </div>
 
-<noscript><p style="padding:24px;font-family:monospace">This page requires JavaScript.</p></noscript>
-<script src="room.js?v=7"></script>
+<noscript><p style="padding:24px;font-family:monospace"><a href="list.html">Open the work index</a></p></noscript>
+<script src="projects.js?v=1"></script>
+<script src="studio.js?v=1"></script>
+<script src="room.js?v=8"></script>
 </body>
 </html>
