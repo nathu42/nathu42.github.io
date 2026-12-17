@@ -81,7 +81,6 @@ function buildStudio(ctx) {
       'VFX',
       'Development',
       'Illustration',
-      'Experiments',
     ];
     const cards = projects.filter((p, i) =>
       filter === 'Selected'
@@ -146,7 +145,6 @@ function buildStudio(ctx) {
       '<div class="sheet-title"><h3>' +
         (filter === 'Selected' ? 'Selected work' : 'Archive') +
         '</h3>' +
-        action('watch', '▶ Showreel &nbsp; 00:26') +
         '</div>' +
         '<div class="filters">' +
         categories
@@ -160,14 +158,13 @@ function buildStudio(ctx) {
         grid +
         '</div><div class="more-links">' +
         more +
-        (filter === 'All' ? action('lab', 'Experiments ↗') : '') +
         '</div>',
       '<a href="list.html">Work index ↗</a>' + action('contact', 'Contact ↗'),
     );
     $('.body', modal).onclick = (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.dataset.filter) b.dataset.filter === 'Experiments' ? lab() : gallery(b.dataset.filter);
+      if (b.dataset.filter) gallery(b.dataset.filter);
       if (b.dataset.project) project(projects.find((p) => p.id === b.dataset.project));
       if (b.dataset.piece) {
         openArt(man.art.find((a) => a.slug === b.dataset.piece));
@@ -242,7 +239,7 @@ function buildStudio(ctx) {
       const v = document.createElement('video');
       v.controls = !compare;
       v.playsInline = true;
-      v.loop = compare || !['greenlantern', 'frank', 'okinawa', 'showreel'].includes(key);
+      v.loop = compare || !['greenlantern', 'frank', 'okinawa'].includes(key);
       v.poster = 'posters/' + key + '.jpg';
       v.muted = muted() || compare;
       v.src = media(key);
@@ -294,39 +291,19 @@ function buildStudio(ctx) {
     cut(first);
     onClose(clear);
   }
-  function watch(index = 0, inRoom = false) {
-    const w = WORKS[index],
-      p = byFile(w.file);
-    if (p)
-      return project(
-        p,
-        p.cuts.findIndex(([k]) => k === w.file),
-        inRoom,
+  function watch(index) {
+    if (!lastFile) {
+      play(index, true);
+      return;
+    }
+    const tape = WORKS[index];
+    const projectData = byFile(tape.file);
+    if (projectData)
+      project(
+        projectData,
+        projectData.cuts.findIndex(([file]) => file === tape.file),
+        true,
       );
-    open(
-      'cinema',
-      '[00]',
-      'Showreel 2026',
-      '<video controls playsinline poster="posters/showreel.jpg"></video>',
-      back() + action('tape', 'Play in room ↗'),
-    );
-    const v = $('video', modal);
-    v.muted = muted();
-    v.src = media('showreel');
-    v.onerror = () => {
-      if (v.src.includes('/mobile/')) {
-        v.src = 'media/showreel.mp4';
-        v.play().catch(() => {});
-      }
-    };
-    if (inRoom) v.currentTime = monitor.currentTime;
-    v.play().catch(() => {});
-    onClose(() => {
-      v.onerror = null;
-      v.pause();
-      v.removeAttribute('src');
-      v.load();
-    });
   }
   function roomPlay(file) {
     const i = WORKS.findIndex((w) => w.file === file);
@@ -371,7 +348,7 @@ function buildStudio(ctx) {
           .map(([a, b]) => action(a, b))
           .join('') +
         '</div><p>Try C – E – G – C on the little keyboard.</p>',
-      action('home', '← Room') + action('lab', 'The Lab ↗'),
+      action('home', '← Room'),
     );
   }
   function bin() {
@@ -384,7 +361,7 @@ function buildStudio(ctx) {
           .map((t, i) => '<button data-test="' + i + '">' + t + '.mp4 ↗</button>')
           .join('') +
         '</div>',
-      action('lab', 'The Lab ↗'),
+      action('home', '← Room'),
     );
   }
   function experiment(i) {
@@ -414,93 +391,10 @@ function buildStudio(ctx) {
       '[test]',
       titles[i],
       '<video muted autoplay controls loop playsinline src="media/' + v + '.mp4"></video>',
-      action('bin', '← Trash') + action('lab', 'The Lab ↗'),
+      action('bin', '← Trash'),
     );
     const video = $('video', modal);
     onClose(() => video.pause());
-  }
-  function lab() {
-    open(
-      'lab-modal',
-      '[02]',
-      'The Lab',
-      '<h3>Gravity studies</h3><p>Drag the bob and let go. Change gravity mid-swing.</p><canvas width="920" height="380" aria-label="Interactive pendulum"></canvas>' +
-        '<label>Gravity <input type="range" min="0" max="25" step=".1" value="9.8"><output>9.8 m/s²</output></label>' +
-        '<div class="commands">' +
-        action('gravity', 'Zero G in the room ↗') +
-        action('break', 'Room breakdown ↗') +
-        '<button data-test="1">Fluid mesh ↗</button><button data-test="5">Neon study ↗</button><button data-test="6">Tracking ↗</button><button data-test="7">Cemetery ↗</button>' +
-        '<a href="dev.html#tools">FrameVault · WIP ↗</a>' +
-        action('bin', 'Trash ↗') +
-        '</div>',
-      back(),
-    );
-    const c = $('canvas', modal),
-      g = c.getContext('2d'),
-      slider = $('input', modal),
-      out = $('output', modal);
-    let a = 0.98,
-      v = 0,
-      drag = false,
-      prev = performance.now(),
-      frame,
-      trail = [];
-    slider.oninput = () => (out.value = (+slider.value).toFixed(1) + ' m/s²');
-    const move = (e) => {
-      const b = c.getBoundingClientRect();
-      a = Math.atan2(
-        ((e.clientX - b.left) * 920) / b.width - 460,
-        ((e.clientY - b.top) * 380) / b.height - 49,
-      );
-      v = 0;
-      trail = [];
-    };
-    c.onpointerdown = (e) => {
-      c.setPointerCapture(e.pointerId);
-      drag = true;
-      move(e);
-    };
-    c.onpointermove = (e) => {
-      if (drag) move(e);
-    };
-    c.onlostpointercapture = () => (drag = false);
-    function tick(now) {
-      const dt = Math.min(0.035, (now - prev) / 1000);
-      prev = now;
-      if (!drag) {
-        v += (-Number(slider.value) * Math.sin(a) * dt) / 1.8;
-        v *= Math.exp(-0.052 * dt);
-        a += v * dt;
-      }
-      const x = 460 + 258 * Math.sin(a),
-        y = 49 + 258 * Math.cos(a);
-      g.clearRect(0, 0, 920, 380);
-      g.strokeStyle = '#bcd2f2';
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(460, 49);
-      g.lineTo(x, y);
-      g.stroke();
-      trail.push([x, y]);
-      if (trail.length > 45) trail.shift();
-      g.fillStyle = '#ffca67';
-      trail.forEach(([u, w], i) => {
-        g.globalAlpha = i / 65;
-        g.fillRect(u, w, 4, 4);
-      });
-      g.globalAlpha = 1;
-      for (const [u, w, r] of [
-        [460, 49, 6],
-        [x, y, 23],
-      ]) {
-        g.beginPath();
-        g.arc(u, w, r, 0, Math.PI * 2);
-        g.fill();
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    tick(prev);
-    onClose(() => cancelAnimationFrame(frame));
   }
   // A three-channel room mix. No audio context or ambient loops before opt-in.
   let ac, mix, noise, air;
@@ -587,18 +481,6 @@ function buildStudio(ctx) {
     }
     return !muted();
   }
-  function notes(entries) {
-    const block = $('.sticky');
-    if (!block) return;
-    block.replaceChildren();
-    for (const n of entries.slice(-3)) {
-      const msg = document.createElement('span');
-      msg.textContent = String(n.text).slice(0, 30);
-      const days = (Date.now() - Number(n.at || Date.now())) / 86400000;
-      msg.style.background = 'hsl(' + Math.max(36, 55 - days / 3) + ' 74% 77%)';
-      block.append(msg);
-    }
-  }
   function time() {
     const now = new Date().toLocaleTimeString('en-GB', {
       timeZone: 'Asia/Taipei',
@@ -677,8 +559,30 @@ function buildStudio(ctx) {
     lastFile = file;
   }
   function props() {
-    const phone = addHotspot('button', 'Alfred on iPhone', [2986, 1183, 172, 82]);
+    const phone = addHotspot('button', 'Alfred on iPhone', [2690, 1164, 205, 100]);
     phone.classList.add('iphone');
+    phone.innerHTML =
+      '<video muted playsinline loop preload="none" poster="posters/alfred-logo.jpg" aria-hidden="true"></video>';
+    const logo = $('video', phone);
+    let phoneVisible = false;
+    const updateLogo = () => {
+      if (!phoneVisible || reduced || document.hidden || modal.classList.contains('open')) {
+        logo.pause();
+        return;
+      }
+      if (!logo.src) logo.src = 'media/alfred-logo.mp4';
+      logo.play().catch(() => {});
+    };
+    new IntersectionObserver(
+      ([entry]) => {
+        phoneVisible = entry.isIntersecting;
+        updateLogo();
+      },
+      { root: view, threshold: 0.15 },
+    ).observe(phone);
+    document.addEventListener('visibilitychange', updateLogo);
+    new MutationObserver(updateLogo).observe(modal, { attributes: true, attributeFilter: ['aria-hidden'] });
+
     phone.dataset.act = 'alfred';
     layer('dust', [1650, 355, 780, 951]).innerHTML = Array.from(
       { length: 12 },
@@ -691,22 +595,15 @@ function buildStudio(ctx) {
         i * 0.79 +
         's"></i>',
     ).join('');
-    const sticky = addHotspot('button', 'Read the notes', [2575, 474, 245, 156]);
-    sticky.classList.add('sticky');
-    sticky.dataset.act = 'notes';
     for (const [act, name, box] of [
       ['bin', 'Trash', [1285, 1675, 320, 431]],
-      ['lab', 'The Lab', [3138, 1554, 160, 558]],
       ['desk', 'Focus on desk', [2340, 1269, 666, 130]],
       ['wall', 'Look at the paintings', [3510, 606, 806, 179]],
     ]) {
       addHotspot('button', name, box).dataset.act = act;
     }
-    const zoomLabel = layer('desk-label', [2378, 1430, 430, 88]);
-    zoomLabel.textContent = '[ B ] BREAKDOWN';
-    zoomLabel.dataset.act = 'break';
     const openScreen = () => {
-      if (getFocus() === screen || small() || lastFile) watch(current(), true);
+      if (getFocus() === screen || small() || lastFile) watch(current());
       else {
         camera(screen);
         if (!lastFile) play(0);
@@ -998,28 +895,18 @@ function buildStudio(ctx) {
       'break',
       'gravity',
       'home',
-      'tape',
     ];
     if (inScene.includes(a) && modal.classList.contains('open')) closeModal();
     switch (a) {
       case 'home':
         reset();
         break;
-      case 'watch':
-        watch();
-        break;
-      case 'tape':
-        roomPlay('showreel');
-        break;
       case 'enlarge':
-        watch(current(), true);
+        watch(current());
         break;
       case 'prev':
       case 'next':
         play((current() + WORKS.length + (a === 'prev' ? -1 : 1)) % WORKS.length);
-        break;
-      case 'lab':
-        lab();
         break;
       case 'bin':
         bin();
@@ -1077,6 +964,7 @@ function buildStudio(ctx) {
     skyline();
     props();
     drawSpecs();
+    mountProjection({ stage, monitor, man, L, reduced });
     time();
     setInterval(time, 30000);
     setInterval(panSound, 650);
@@ -1103,28 +991,13 @@ function buildStudio(ctx) {
       if (document.hidden) ac?.suspend().catch(() => {});
       else if (!muted()) ac?.resume().catch(() => {});
     });
-    // Delay the idle preview. Never replace a visitor's selection or start audio automatically.
-    let untouched = true;
-    for (const event of ['pointerdown', 'keydown', 'wheel'])
-      addEventListener(
-        event,
-        () => {
-          untouched = false;
-        },
-        { once: true, passive: true },
-      );
     const route = () => {
       const id = location.hash.slice(1);
       if (id === 'work') gallery();
-      else if (['about', 'contact', 'lab'].includes(id)) act(id);
+      else if (['about', 'contact'].includes(id)) act(id);
     };
     route();
     addEventListener('hashchange', route);
-    if (!reduced && !navigator.connection?.saveData && !/2g|3g/.test(navigator.connection?.effectiveType))
-      setTimeout(() => {
-        if (untouched && !lastFile && !document.hidden && muted() && !modal.classList.contains('open'))
-          play(0, true);
-      }, 3600);
   }
-  return { init, gallery, audio, sound, key, notes, suspend, hint, reset, selectTape };
+  return { init, gallery, audio, sound, key, suspend, hint, reset, selectTape };
 }

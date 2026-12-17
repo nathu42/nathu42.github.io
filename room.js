@@ -14,7 +14,6 @@
 
   let studio, focusPoint = null, zoom = 1;
   const WORKS = [
-    ['Showreel 2026', 'showreel', true],
     ['綠燈俠戒指爛透了', 'greenlantern', true, 'DdtWbNGy8lB'],
     ['鞋鬼法蘭克', 'frank', true, 'DczIhWTTBtP'],
     ['Peeta 葛格片頭', 'peeta-intro', true],
@@ -28,7 +27,7 @@
     ['Alfred App | Features', 'alfred-features'],
     ['Alfred App | Notifications', 'alfred-notify']
   ].map(([t, file, mobile, reel], i) => ({
-    n: String(i).padStart(2, '0'),
+    n: String(i + 1).padStart(2, '0'),
     t, file,
     src: 'media/' + file + '.mp4',
     m: mobile ? 'media/mobile/' + file + '.mp4' : null,
@@ -81,16 +80,6 @@
     stage.style.height = (H * U) + 'px';
   }
   const surfaces = [];
-
-  /* ---- power-on --------------------------------------------------------- */
-  (function boot(){
-    const el = $('.boot');
-    if (!el) return;
-    if (reduced) { el.classList.add('done'); return; }
-    // The shutters are opaque: if the animation never runs the room would stay
-    // black for good, so this timer does not depend on it firing.
-    setTimeout(() => el.classList.add('done'), 1800);
-  })();
 
   /* The drawn quads are close to parallelograms. Average opposite edges
      to align the live surfaces using a 2D transform and keep clipping stable. */
@@ -342,7 +331,7 @@
       getFocus:()=>focusPoint, openModal,closeModal,openPhoto,openArt,openComments, modal, BIO, reduced,
       play:(i,stay)=>playWork(i,stay), onClose:fn=>{onModalClose=fn;}, scale:()=>U,
       current:()=>selected, muted:()=>snd.getAttribute('aria-pressed')!=='true'});
-    studio.init(); studio.notes(board);
+    studio.init();
     layout();
     fit(true);
     $('.works').hidden = false;
@@ -538,7 +527,6 @@
     el.innerHTML = '<div class="note-in"></div>';
     const render = () => {
       const msgs = board;
-      studio?.notes(msgs);
       $('.note-in', el).innerHTML = '<p class="note-h">Guestbook</p>' +
         (msgs.length ? msgs.slice(-8).map(m => `<p><b>${esc(m.who||'Anonymous')}</b> ${esc(m.text)}</p>`).join('')
                      : '<p class="note-e">No entries yet</p>');
@@ -568,8 +556,8 @@
       <video playsinline loop preload="none" muted></video>
       <p class="media-status" role="status" hidden></p>
       <div class="deck"><div class="osd">
-        <p class="l1">▶ SHOWREEL</p><p class="l2">NATHANIEL HU &nbsp; / &nbsp; 2026</p>
-        <p class="l3">Tap to play &nbsp; ↗</p><p class="ctr">0:00:00</p></div></div>
+        <p class="l1">■ NO TAPE</p><p class="l2">VHS &nbsp; SP</p>
+        <p class="l3">Select a tape</p><p class="ctr">0:00:00</p></div></div>
       <a class="store" href="https://apps.apple.com/tw/app/alfred/id6762342807"
          target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
@@ -640,7 +628,7 @@
 
       selected=idx;
       studio?.selectTape(w.file);
-      video.loop = !w.alfred && idx!==0;
+      video.loop = !w.alfred;
       video.poster = w.p;
       const want = smallScreen.matches && w.m ? w.m : w.src;
       if (!video.src.endsWith(want) || video.error) video.src = want;
@@ -700,7 +688,6 @@
     });
     sL.addEventListener('lostpointercapture', () => { y0 = null; });
     video.addEventListener('ended', () => {
-      if(idx===0) {select(0,false);studio?.selectTape('');}
       if (WORKS[idx].alfred) sR.classList.add('ended');
     });
     select(0, false);
@@ -716,14 +703,12 @@
     const visibility = new IntersectionObserver(([entry]) => {
       if (!video.src || video.ended || modal.classList.contains('open')) return;
       if (entry.isIntersecting) video.play().catch(() => {});
-      else if (!modal.classList.contains('video-modal') && !fsOn()) video.pause();
     }, { root: view, threshold: .08 });
     visibility.observe(sR);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) video.pause();
       else if (video.src && !video.ended && !modal.classList.contains('open')) {
-        const r = sR.getBoundingClientRect();
-        if (r.right > 0 && r.left < innerWidth) video.play().catch(() => {});
+        video.play().catch(() => {});
       }
     });
 
@@ -860,7 +845,7 @@
   function openPhoto(p) {
     const photo = `<div class="shot"><img src="${p.src}" alt="${esc(p.cap)}"></div>`;
     const bio = p.bio ? `<ul class="bio" aria-label="Bio">${p.bio.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : '';
-    openModal('[img]', p.cap, bio ? `<div class="portrait">${photo}${bio}</div><h3 class="motto">Studying physics. Making things up.</h3><p class="intro">I'm Nathaniel Hu, a filmmaker and developer in Taipei. I draw, direct, edit and build tools. Sometimes all on the same project.</p>` : photo, bio ? '<button class="index-link" data-act="gallery">Selected work →</button><button class="index-link" data-act="contact">Contact ↗</button>' : '');
+    openModal('[img]', p.cap, bio ? `<div class="portrait">${photo}${bio}</div>` : photo);
     modal.classList.toggle('bio-modal', !!bio);
     modal.classList.toggle('art-modal', !bio);
   }

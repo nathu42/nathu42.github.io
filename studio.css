@@ -203,37 +203,6 @@
   width: 3%;
   background: #040611;
 }
-.sticky.hot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.sticky:empty {
-  display: none;
-}
-.sticky span {
-  color: #383028;
-  font: calc(23 * var(--unit))/1.22 var(--sans);
-  position: absolute;
-  left: 4%;
-  width: 65%;
-  height: 76%;
-  text-align: left;
-  overflow: hidden;
-  padding: 4%;
-  box-shadow: 1px 2px 4px #12182399;
-  transform: rotate(-8deg);
-  overflow-wrap: anywhere;
-}
-.sticky span:nth-child(2) {
-  left: 26%;
-  transform: rotate(12deg);
-}
-.sticky span:nth-child(3) {
-  left: 36%;
-  top: 20%;
-  transform: rotate(4deg);
-}
 .blueprint {
   display: none;
 }
@@ -256,16 +225,7 @@
 .drawing + .vig {
   opacity: 0.2;
 }
-.desk-label {
-  font: calc(25 * var(--unit))/1.5 var(--mono);
-  color: #ffda9b;
-  pointer-events: auto;
-  cursor: pointer;
-  transform: rotate(-2deg);
-  text-align: center;
-}
 .floating #note,
-.floating .sticky,
 .floating .figure-shadow,
 .stage img.lifted {
   visibility: hidden !important;
@@ -357,10 +317,6 @@
   font: 700 clamp(21px, 2vw, 32px)/1 var(--sans);
   letter-spacing: -0.055em;
 }
-.signature span {
-  font-size: 11px;
-  color: #f2ebdf;
-}
 .room-controls .utilities {
   right: var(--pad);
   top: var(--top);
@@ -396,26 +352,6 @@
 }
 .time time {
   text-transform: uppercase;
-}
-.room-controls .watch {
-  left: var(--pad);
-  bottom: var(--bottom);
-  background: var(--gold);
-  color: #18131a;
-  border-radius: 7px;
-  box-shadow: 0 4px 12px #100c1f42;
-  font-weight: 500;
-}
-.watch small {
-  opacity: 0.66;
-  font-size: 10px;
-}
-.watch i {
-  font: normal 13px/1 sans-serif;
-}
-.room-controls .watch:hover {
-  background: #ffe0a0;
-  color: #171120;
 }
 .room-controls .dock,
 .room-controls .focus-tools {
@@ -530,7 +466,6 @@
     --bottom: max(12px, env(safe-area-inset-bottom));
     --pad: 12px;
   }
-  .room-controls .watch,
   .room-controls .tools {
     bottom: calc(var(--bottom) + 55px);
   }
@@ -544,13 +479,9 @@
   .dock button,
   .tools button,
   .utilities button,
-  .room-controls .watch,
   .focus-tools button {
     font-size: 11px;
     padding: 0 10px;
-  }
-  .signature span {
-    font-size: 9px;
   }
   .time span,
   .tools kbd {
@@ -582,13 +513,9 @@
 }
 @media (max-width: 370px) {
   .dock button,
-  .tools button,
-  .room-controls .watch {
+  .tools button {
     padding: 0 8px;
     font-size: 10px;
-  }
-  .watch small {
-    display: none;
   }
 }
 @media (max-height: 510px) {
@@ -599,7 +526,6 @@
   .room-controls .utilities {
     width: auto;
   }
-  .room-controls .watch,
   .room-controls .tools {
     bottom: var(--bottom);
   }
@@ -609,9 +535,6 @@
   .room-controls .dock {
     width: auto;
   }
-  .watch small {
-    display: none;
-  }
   .room-controls .utilities .time {
     display: none;
   }
@@ -620,9 +543,6 @@
   }
 }
 @media (max-height: 510px) and (max-width: 640px) {
-  .room-controls .watch {
-    bottom: calc(var(--bottom) + 52px);
-  }
   .room-controls .tools {
     bottom: calc(var(--bottom) + 52px);
   }
@@ -684,13 +604,6 @@
 .win95 p {
   font: 400 15px/1.55 var(--sans);
   color: #ced1da;
-}
-.win95 .motto {
-  font-size: 23px;
-  margin-top: 24px;
-}
-.win95 .intro {
-  margin-bottom: 0;
 }
 .win95 .shot img {
   max-height: calc(100dvh - 175px);
@@ -941,27 +854,6 @@
 .story p {
   margin: 0;
 }
-.lab-modal canvas {
-  display: block;
-  width: 100%;
-  touch-action: none;
-  background:
-    radial-gradient(#687286 1px, transparent 1px) 0 0/18px 18px,
-    #0b1020;
-  cursor: grab;
-}
-.lab-modal label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 10px;
-}
-.lab-modal input {
-  flex: 1;
-  min-width: 40px;
-  accent-color: var(--gold);
-  height: 40px;
-}
 .compose input {
   font-size: 16px;
   min-width: 0;
@@ -1021,10 +913,6 @@
   .sheet-title button {
     font-size: 10px;
   }
-  .lab-modal label {
-    font-size: 11px;
-    gap: 6px;
-  }
   .contacts > *,
   .commands > * {
     font-size: 11px;
@@ -1063,8 +951,7 @@
 .win95 button[aria-pressed='true']:hover {
   color: var(--ink);
 }
-.view:has(.drawing) + nav .signature,
-.view:has(.drawing) + nav .signature span {
+.view:has(.drawing) + nav .signature {
   color: #24304e;
   text-shadow: 0 1px 4px #fff;
 }
@@ -1094,9 +981,6 @@
   }
 }
 @media (max-width: 355px) {
-  .signature span {
-    display: none;
-  }
   .utilities button:not(.time) {
     width: 39px;
   }
@@ -1147,9 +1031,6 @@
 }
 
 @media (max-width: 440px) {
-  .watch small {
-    display: none;
-  }
   .room-controls .tools button {
     padding-inline: 8px;
   }
@@ -1163,4 +1044,38 @@
     font-size: 10px;
     padding: 0 5px;
   }
+}
+
+.iphone.hot {
+  overflow: hidden;
+  background: #e4dece;
+  border-width: calc(7 * var(--unit));
+}
+.iphone video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.iphone:after {
+  background: #070a12;
+  border-radius: 5px;
+}
+.projected-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 250;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.projected-light.on {
+  opacity: 1;
+}
+.drawing .projected-light {
+  visibility: hidden;
 }
