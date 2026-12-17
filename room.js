@@ -708,7 +708,9 @@
         <span class="cap"><b>${esc(a.title)}</b><i>${esc(a.kind)}</i></span>
       </button>`).join('');
     openModal('[all]', 'All Work',
-      `<div class="grid-h">Video</div><div class="grid">${films}</div>
+      `<div class="grid-h">Production</div>
+       <a class="index-link" href="production.html"><span lang="zh-Hant">播客死透</span>&nbsp;EP12 ↗</a>
+       <div class="grid-h">Video</div><div class="grid">${films}</div>
        <div class="grid-h">Illustration</div><div class="grid">${art}</div>`,
       '<a class="index-link" href="list.html">Work Index ↗</a>');
     $('.body', modal).addEventListener('click', e => {
